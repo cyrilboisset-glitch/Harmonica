@@ -4,6 +4,7 @@ let wanted = false;
 
 export async function keepAwake(on) {
   wanted = on;
+  try { window.AndroidBridge?.keepAwake(!!on); } catch { /* hors appli Android */ }
   try {
     if (on && !lock && 'wakeLock' in navigator) {
       lock = await navigator.wakeLock.request('screen');

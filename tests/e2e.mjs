@@ -70,6 +70,63 @@ await page.click('.load');
 ok(await page.locator('.tp-error').count() === 1, 'Lecteur libre : note impossible (-5\') refusée');
 if (SHOTS) await page.screenshot({ path: `${SHOTS}/6-lecteur-libre.png`, fullPage: true });
 
+// Parcours complet : 25 leçons, modules C à F
+await page.goto(URL_APP + '#/parcours');
+await page.waitForSelector('.module');
+ok(await page.locator('.modules > .module:not(#morceaux) .lesson').count() === 25, 'Parcours : 25 leçons (A à F)');
+await page.goto(URL_APP + '#/lecon/E3');
+await page.waitForSelector('.tp');
+ok(await page.locator('.exo').count() === 3, 'Leçon E3 (bends) : 3 exercices');
+await page.goto(URL_APP + '#/lecon/F3');
+await page.waitForSelector('.lien-lecon');
+ok(await page.locator('.lien-lecon[href="#/jam"]').count() === 1, 'Leçon F3 : lien vers la jam');
+
+// Morceaux
+await page.goto(URL_APP + '#/morceaux');
+await page.waitForSelector('.levels .lesson');
+const nSongs = await page.locator('.levels .lesson').count();
+ok(nSongs >= 15 && nSongs <= 20, `Morceaux : ${nSongs} morceaux listés (15 à 20)`);
+if (SHOTS) await page.screenshot({ path: `${SHOTS}/7-morceaux.png`, fullPage: true });
+await page.goto(URL_APP + '#/morceau/chicken-shack');
+await page.waitForSelector('.morceau .tp');
+const yt = await page.locator('.ecoute a').first().getAttribute('href');
+ok(yt.startsWith('https://www.youtube.com/results?search_query=') && yt.includes('harmonica'), 'Morceau : lien YouTube = lien de recherche');
+const dz = await page.locator('.ecoute a').nth(1).getAttribute('href');
+ok(dz.startsWith('https://www.deezer.com/search/'), 'Morceau : lien Deezer = lien de recherche');
+ok(await page.locator('.badge-arr').count() === 1, 'Morceau : badge « Arrangement simplifié »');
+await page.locator('.self-eval .switch').click();
+ok(await page.evaluate(() => JSON.parse(localStorage.getItem('harmonica-blues-v1')).morceaux['chicken-shack'] === true), 'Morceau : case « appris » enregistrée');
+if (SHOTS) await page.screenshot({ path: `${SHOTS}/8-morceau.png`, fullPage: true });
+
+// Jam
+await page.goto(URL_APP + '#/jam');
+await page.waitForSelector('.jam-grid .jg-cell');
+ok(await page.locator('.jg-cell').count() === 12, 'Jam : grille de 12 mesures');
+await page.fill('.tempo', '140');
+await page.locator('.tempo').dispatchEvent('input');
+await page.click('.jam-play');
+await page.waitForTimeout(2600);
+ok(await page.locator('.jg-cell.on').count() === 1, 'Jam : la mesure en cours s’allume');
+const num = Number(await page.locator('.jb-num').textContent());
+ok(num >= 2, `Jam : le compteur avance (mesure ${num})`);
+if (SHOTS) await page.screenshot({ path: `${SHOTS}/9-jam.png`, fullPage: true });
+await page.click('.jam-play');
+ok(await page.locator('.jam-play.on').count() === 0, 'Jam : arrêt');
+
+// Séance du jour
+await page.goto(URL_APP + '#/routine');
+await page.waitForSelector('.etape');
+ok(await page.locator('.etape').count() === 5, 'Séance du jour : 5 étapes');
+ok(await page.locator('.cal-day').count() === 28, 'Séance du jour : calendrier de 4 semaines');
+await page.locator('.etape .switch').first().click();
+ok(await page.locator('.cal-day.today.on').count() === 1, 'Séance du jour : aujourd’hui marqué comme pratiqué');
+if (SHOTS) await page.screenshot({ path: `${SHOTS}/10-routine.png`, fullPage: true });
+
+// Réglages : liste « À vérifier » générée depuis le contenu
+await page.goto(URL_APP + '#/reglages');
+await page.waitForSelector('.todo-list li');
+ok(await page.locator('.todo-list li').count() > 10, 'Réglages : liste « À vérifier » complète');
+
 // Hors-ligne : le service worker est actif
 await page.goto(URL_APP);
 const sw = await page.evaluate(async () => { const r = await navigator.serviceWorker.ready; return !!r.active; });

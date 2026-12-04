@@ -1,10 +1,10 @@
 // Service worker : tout le contenu est mis en cache pour fonctionner hors-ligne.
-const VERSION = 'hb-v0.2.0';
+const VERSION = 'hb-v1.0.0';
 const FICHIERS = [
   './', 'index.html', 'manifest.webmanifest', 'css/style.css',
   'js/app.js', 'js/theory.js', 'js/tab.js', 'js/store.js', 'js/wakelock.js',
-  'js/audio/engine.js', 'js/audio/player.js', 'js/audio/pitch.js', 'js/audio/mic.js', 'js/correction.js', 'js/ui/micui.js', 'js/ui/harmonica.js', 'js/ui/tabplayer.js',
-  'data/lecons.json', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png',
+  'js/audio/engine.js', 'js/audio/backing.js', 'js/audio/player.js', 'js/audio/pitch.js', 'js/audio/mic.js', 'js/correction.js', 'js/ui/micui.js', 'js/ui/harmonica.js', 'js/ui/tabplayer.js',
+  'data/lecons.json', 'data/morceaux.json', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png',
 ];
 
 self.addEventListener('install', (e) => {

@@ -9,7 +9,7 @@ import { noteInfo } from '../theory.js';
 const HARMONIQUES = [1, 0.82, 0.62, 0.5, 0.36, 0.3, 0.22, 0.17, 0.12, 0.1, 0.07, 0.055, 0.04, 0.03, 0.022, 0.016];
 
 let ctx = null;
-let master, comp, wave, noiseBuf, voiceBus, clickBus;
+let master, comp, wave, noiseBuf, voiceBus, clickBus, backingBus;
 let volume = 0.8;
 
 export function getContext() {
@@ -34,6 +34,9 @@ export async function ensureAudio(customCtx) {
     clickBus = ctx.createGain();
     voiceBus.connect(comp);
     clickBus.connect(master);
+    backingBus = ctx.createGain();
+    backingBus.gain.value = 0.7;
+    backingBus.connect(master);
     comp.connect(master);
     master.connect(ctx.destination);
 
@@ -51,6 +54,14 @@ export async function ensureAudio(customCtx) {
   }
   if (!customCtx && ctx.state !== 'running') await ctx.resume();
   return ctx;
+}
+
+/** Bus de l'accompagnement (jam) : branché sur la sortie, hors compresseur des voix. */
+export function getBackingBus() {
+  return backingBus;
+}
+export function getNoiseBuffer() {
+  return noiseBuf;
 }
 
 export function setVolume(v) {

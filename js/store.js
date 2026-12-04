@@ -4,6 +4,8 @@ const DEFAUT = {
   lecons: {}, // id → 'acquis' | 'revoir'
   toutDebloque: false,
   joursPratique: [], // 'AAAA-MM-JJ'
+  morceaux: {}, // id → true (appris)
+  routine: { jour: null, faits: [] }, // étapes de la routine du jour
   reglages: { volume: 0.8, nommage: 'fr', metronome: true, decompte: true },
 };
 
@@ -12,7 +14,7 @@ let state = load();
 function load() {
   try {
     const raw = JSON.parse(localStorage.getItem(KEY) || 'null');
-    return raw ? { ...DEFAUT, ...raw, reglages: { ...DEFAUT.reglages, ...(raw.reglages || {}) } } : structuredClone(DEFAUT);
+    return raw ? { ...structuredClone(DEFAUT), ...raw, reglages: { ...DEFAUT.reglages, ...(raw.reglages || {}) } } : structuredClone(DEFAUT);
   } catch {
     return structuredClone(DEFAUT);
   }
@@ -58,6 +60,25 @@ export function serie() {
   let n = 0;
   while (set.has(aujourdhui(d))) { n++; d.setDate(d.getDate() - 1); }
   return n;
+}
+export function setMorceau(id, appris) {
+  if (appris) state.morceaux[id] = true;
+  else delete state.morceaux[id];
+  marquerPratique();
+  save();
+}
+/** Étapes faites aujourd'hui dans la routine (remis à zéro chaque jour). */
+export function routineDuJour() {
+  if (state.routine?.jour !== aujourdhui()) state.routine = { jour: aujourdhui(), faits: [] };
+  return state.routine.faits;
+}
+export function setEtapeRoutine(i, fait) {
+  const f = routineDuJour();
+  const k = f.indexOf(i);
+  if (fait && k < 0) f.push(i);
+  if (!fait && k >= 0) f.splice(k, 1);
+  if (fait) marquerPratique();
+  save();
 }
 export function reinitialiser() {
   state = structuredClone(DEFAUT);

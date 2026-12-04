@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "note": "Contenu du parcours débutant. Chaque leçon : verifie (true/false) + sources (URLs). Les tabs d'exercice sont des exercices originaux (pas des mélodies), leur rythme est défini par l'exercice lui-même.",
   "modules": [
     {
@@ -370,32 +370,751 @@
       "titre": "Première mélodie (1re position)",
       "sousTitre": "Gamme de Do et airs du domaine public",
       "icone": "🎵",
-      "aVenir": "Phase 2",
-      "lecons": []
+      "lecons": [
+        {
+          "id": "C1",
+          "titre": "La gamme de Do",
+          "duree": "8–10 min",
+          "objectif": "Jouer la gamme de Do majeur au milieu de l’harmonica (trous 4 à 7), en montant et en descendant.",
+          "explication": [
+            "Jouer dans la tonalité gravée sur l’harmonica (ici **Do**), c’est la **1re position**. C’est celle des chansons et des comptines.",
+            "La gamme complète se trouve au milieu : **4 -4 5 -5 6 -6 -7 7** = Do Ré Mi Fa Sol La Si Do. Souffle, aspire, souffle, aspire… jusqu’au trou 6.",
+            "**Piège du trou 7 :** le motif s’inverse. Le Si est **aspiré** au 7 (-7) et le Do suivant est **soufflé** au 7 aussi. Joue donc -6, **-7**, **7**, sans changer de trou pour les deux dernières notes.",
+            "Dans les graves (trous 1 à 3), deux notes de la gamme manquent sans bend : c’est pourquoi les mélodies en 1re position se jouent surtout entre les trous 4 et 7."
+          ],
+          "exercices": [
+            {
+              "titre": "Montée",
+              "consigne": "Une note par temps, bien séparée. Déplace l’harmonica, pas la tête.",
+              "tab": "tempo=72 mesure=4/4 feel=straight\n| 4:1 -4:1 5:1 -5:1 | 6:1 -6:1 -7:1 7:1 | 7:4 |",
+              "micro": true
+            },
+            {
+              "titre": "Descente",
+              "consigne": "Attention au départ : 7 soufflé, puis -7 aspiré, dans le même trou.",
+              "tab": "tempo=72 mesure=4/4 feel=straight\n| 7:1 -7:1 -6:1 6:1 | -5:1 5:1 -4:1 4:1 | 4:4 |",
+              "micro": true
+            },
+            {
+              "titre": "Par tierces",
+              "consigne": "Exercice de déplacement : on saute un trou puis on revient. Lentement d’abord (vitesse 60 %).",
+              "tab": "tempo=66 mesure=4/4 feel=straight\n| 4:1 5:1 -4:1 -5:1 | 5:1 6:1 -5:1 -6:1 | 6:1 -7:1 -6:1 7:1 | 7:4 |",
+              "micro": true
+            }
+          ],
+          "erreurs": [
+            "Souffler le 7 au lieu de l’aspirer pour le Si.",
+            "Aspirer fort sur -7 : la note devient aigre, reste doux.",
+            "Attraper deux trous en sautant de 4 à 5 : vise avec l’œil sur les numéros."
+          ],
+          "criteres": [
+            "Je monte et je descends la gamme sans erreur de trou ni de sens.",
+            "Le passage -6 → -7 → 7 est fluide."
+          ],
+          "micro": true,
+          "verifie": true,
+          "sources": [
+            "https://en.wikipedia.org/wiki/Richter-tuned_harmonica",
+            "https://www.learntheharmonica.com/post/harmonica-notes-easy-guide-layout",
+            "https://www.learntheharmonica.com/post/harmonica-scales-1st-2nd-3rd-positions",
+            "https://www.harmonica.com/harmonica-keys-positions/"
+          ]
+        },
+        {
+          "id": "C2",
+          "titre": "Frère Jacques",
+          "duree": "8–10 min",
+          "objectif": "Jouer ta première mélodie entière en 1re position.",
+          "explication": [
+            "Comptine **traditionnelle** (domaine public). La mélodie tient dans les trous 3 à 6.",
+            "Le début, **4 -4 5 4**, est donné tel quel par plusieurs tabs pour débutants. La suite est notée ici d’après la mélodie : elle est marquée **« À vérifier »** tant qu’elle n’a pas été comparée à une source.",
+            "La toute fin descend au **3 soufflé** (le Sol grave) puis remonte au 4 : c’est le seul passage où l’on quitte la zone 4-7.",
+            "Les rythmes sont notés simplement (une note par temps, croches pour « sonnez les matines ») : écoute d’abord, puis joue en mode « À toi »."
+          ],
+          "exercices": [
+            {
+              "titre": "Début (« Frère Jacques, frère Jacques »)",
+              "consigne": "Deux fois la même phrase de 4 notes.",
+              "tab": "tempo=84 mesure=4/4 feel=straight\n| 4:1 -4:1 5:1 4:1 | 4:1 -4:1 5:1 4:1 |",
+              "micro": true,
+              "rythmeVerifie": false
+            },
+            {
+              "titre": "Suite et fin",
+              "consigne": "Tiens bien les notes longues (2 temps). Sur la fin, 3 soufflé = Sol grave.",
+              "tab": "tempo=84 mesure=4/4 feel=straight\n| 5:1 -5:1 6:2 | 5:1 -5:1 6:2 | 6:0.5 -6:0.5 6:0.5 -5:0.5 5:1 4:1 | 6:0.5 -6:0.5 6:0.5 -5:0.5 5:1 4:1 | 4:1 3:1 4:2 | 4:1 3:1 4:2 |",
+              "micro": true,
+              "verifie": false
+            }
+          ],
+          "erreurs": [
+            "Croches trop rapides sur « sonnez les matines » : ralentis à 60 %.",
+            "Oublier de descendre au 3 à la fin."
+          ],
+          "criteres": [
+            "Je joue la comptine en entier sans m’arrêter, en mode « À toi »."
+          ],
+          "micro": true,
+          "verifie": true,
+          "sources": [
+            "https://en.wikipedia.org/wiki/Fr%C3%A8re_Jacques",
+            "https://www.learntheharmonica.com/free-kids-harmonica-tabs/frere-jacques",
+            "https://riffspot.com/music/harmonica/frere-jacques"
+          ]
+        },
+        {
+          "id": "C3",
+          "titre": "Au clair de la lune",
+          "duree": "8 min",
+          "objectif": "Jouer une mélodie avec des notes longues et le même air une octave plus haut.",
+          "explication": [
+            "Chanson **française traditionnelle**, dans le domaine public.",
+            "Elle n’utilise que trois notes : **Do (4), Ré (-4), Mi (5)**. Idéal pour soigner le son de chaque note.",
+            "Deuxième exercice : le même air **une octave plus haut** (trous 7 et 8). Dans l’aigu, l’ordre souffle/aspire s’inverse : Do = 7 soufflé, Ré = 8 aspiré, Mi = 8 soufflé. Souffle très doucement.",
+            "**À vérifier :** les notes ci-dessous ont été écrites d’après la mélodie et ne sont pas encore confirmées par une tab de référence."
+          ],
+          "exercices": [
+            {
+              "titre": "L’air (trous 4 et 5)",
+              "consigne": "Notes longues bien tenues, sans « vague » dans le son.",
+              "tab": "tempo=80 mesure=4/4 feel=straight\n| 4:1 4:1 4:1 -4:1 | 5:2 -4:2 | 4:1 5:1 -4:1 -4:1 | 4:4 |",
+              "micro": true
+            },
+            {
+              "titre": "Une octave plus haut (trous 7 et 8)",
+              "consigne": "Même air, mais 7 et 8 : souffle tout doux, sinon ça siffle.",
+              "tab": "tempo=80 mesure=4/4 feel=straight\n| 7:1 7:1 7:1 -8:1 | 8:2 -8:2 | 7:1 8:1 -8:1 -8:1 | 7:4 |",
+              "micro": true
+            }
+          ],
+          "erreurs": [
+            "Note longue qui « faiblit » à la fin : garde le souffle égal.",
+            "Dans l’aigu, souffler trop fort."
+          ],
+          "criteres": [
+            "Je joue l’air dans les deux octaves."
+          ],
+          "micro": true,
+          "verifie": false,
+          "sources": [
+            "https://en.wikipedia.org/wiki/Au_clair_de_la_lune",
+            "https://fr.wikisource.org/wiki/Chansons_et_rondes_enfantines/Au_clair_de_la_lune",
+            "https://www.hooktheory.com/theorytab/view/edouard-leon-scott-de-martinville/au-clair-de-la-lune"
+          ]
+        },
+        {
+          "id": "C4",
+          "titre": "Oh! Susanna",
+          "duree": "10 min",
+          "objectif": "Jouer une mélodie plus vivante, avec des croches et un saut de trou.",
+          "explication": [
+            "Chanson de **Stephen Foster** (1848), dans le **domaine public**.",
+            "Le début **4 -4 5 6 6 -6 6 5** est donné par plusieurs tabs (learntheharmonica, et d’autres). Note le **saut de 5 à 6** : on passe du Mi au Sol sans jouer le -5.",
+            "La suite de la phrase est marquée **« À vérifier »**. Le rythme est simplifié (croches et noires) : compare avec un enregistrement via le lien de recherche."
+          ],
+          "exercices": [
+            {
+              "titre": "Première phrase",
+              "consigne": "Les deux premières notes sont rapides (croches), puis ça se pose.",
+              "tab": "tempo=88 mesure=4/4 feel=straight\n| 4:0.5 -4:0.5 5:1 6:1 6:1 | -6:1 6:1 5:2 |",
+              "micro": true,
+              "rythmeVerifie": false
+            },
+            {
+              "titre": "Suite de la phrase",
+              "consigne": "Même départ, puis on redescend vers le Ré.",
+              "tab": "tempo=88 mesure=4/4 feel=straight\n| 4:0.5 -4:0.5 5:1 5:1 -4:1 | 4:1 -4:3 |",
+              "micro": true,
+              "verifie": false
+            }
+          ],
+          "erreurs": [
+            "Jouer le -5 entre le 5 et le 6 : saute-le.",
+            "Accélérer sur les croches."
+          ],
+          "criteres": [
+            "La première phrase sort propre au tempo indiqué."
+          ],
+          "micro": true,
+          "verifie": true,
+          "sources": [
+            "https://en.wikipedia.org/wiki/Oh!_Susanna",
+            "https://www.learntheharmonica.com/free-folk-trad-tabs/oh!-susanna",
+            "https://www.learntheharmonica.com/post/oh-susanna-harmonica-lesson-tabs",
+            "https://mpurintun.powweb.com/Tabs/kids_tabs/oh_susanna.htm"
+          ]
+        }
+      ]
     },
     {
       "id": "D",
       "titre": "Le blues en 2e position",
       "sousTitre": "Cross harp, grille de 12 mesures, shuffle",
       "icone": "🎸",
-      "aVenir": "Phase 2",
-      "lecons": []
+      "lecons": [
+        {
+          "id": "D1",
+          "titre": "La 2e position : le blues commence",
+          "duree": "8–10 min",
+          "objectif": "Comprendre la 2e position (cross harp) et trouver la note « maison » : le 2 aspiré.",
+          "explication": [
+            "Avec ton harmonica en Do, le blues se joue surtout en **Sol** : c’est la **2e position** (« cross harp »). C’est *la* position du blues.",
+            "La note « maison » (la tonique) est le **2 aspiré** (Sol). Tu retrouves la même note au **3 soufflé**, et une octave plus haut au **6 soufflé** (et au 9 soufflé).",
+            "Pourquoi ça sonne blues ? Parce que les notes **aspirées graves** forment l’accord de Sol (**-1 -2 -3 -4** = Ré Sol Si Ré), et ce sont elles qui se « bendent » : c’est là que l’harmonica pleure (module E).",
+            "Une phrase de blues en 2e position **commence et finit souvent sur le -2** : apprends à y revenir comme à la maison."
+          ],
+          "exercices": [
+            {
+              "titre": "Trouver la maison",
+              "consigne": "-2 et 3 donnent la même note : écoute-les se ressembler. Puis 6 soufflé, la même une octave plus haut.",
+              "tab": "tempo=66 mesure=4/4 feel=straight\n| -2:2 3:2 | -2:2 6:2 | 6:2 -2:2 | -2:4 |",
+              "micro": true
+            },
+            {
+              "titre": "L’accord de Sol, en shuffle",
+              "consigne": "Aspiré 2-3-4, « longue-brève ». C’est le son de base du blues à l’harmonica.",
+              "tab": "tempo=88 mesure=4/4 feel=shuffle\n| [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 | [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 | [-2 -3 -4]:4 |"
+            },
+            {
+              "titre": "Premier petit motif",
+              "consigne": "Monte l’accord note par note puis reviens à la maison.",
+              "tab": "tempo=72 mesure=4/4 feel=straight\n| -2:1 -3:1 -4:1 -3:1 | -2:4 |",
+              "micro": true
+            }
+          ],
+          "erreurs": [
+            "Finir les phrases sur 4 soufflé (Do) : en 2e position, la maison est -2.",
+            "Aspirer fort dans les graves : la note baisse (bend involontaire)."
+          ],
+          "criteres": [
+            "Je retrouve le -2 sans regarder.",
+            "Je sais que -2, 3 et 6 donnent tous un Sol."
+          ],
+          "micro": true,
+          "verifie": true,
+          "sources": [
+            "https://www.harmonica.com/second-position/",
+            "https://www.learntheharmonica.com/post/2nd-position-cross-harp-harmonica-lesson",
+            "https://www.learntheharmonica.com/post/harmonica-positions-what-are-1st-2nd-3rd-pos",
+            "https://en.wikibooks.org/wiki/Harmonica/Positions",
+            "https://www.bluesharmonica.com/2_draw_our_home_base"
+          ]
+        },
+        {
+          "id": "D2",
+          "titre": "La grille de blues en 12 mesures",
+          "duree": "10 min",
+          "objectif": "Connaître la grille de 12 mesures et l’accompagner en accords.",
+          "explication": [
+            "Presque tout le blues tourne sur **12 mesures** et **3 accords** : I, IV et V. Schéma : **I I I I / IV IV I I / V IV I I**.",
+            "En Sol (2e position) : **I = Sol**, **IV = Do**, **V = Ré**. Sur ton harmonica : Sol = **aspiré 2-3-4**, Do = **soufflé 4-5-6**, Ré ≈ **aspiré 4-5-6**.",
+            "Le « Ré » aspiré 4-5-6 donne en fait Ré-Fa-La, un accord de **Ré mineur** : ce n’est pas exactement l’accord du guitariste, mais c’est l’approximation qui fonctionne sur un harmonica en Do.",
+            "**Quick change** : variante où la mesure 2 passe sur le IV (I IV I I). Et la mesure 12 sur le V s’appelle le **turnaround** : elle relance la grille suivante."
+          ],
+          "exercices": [
+            {
+              "titre": "La grille en accords tenus",
+              "consigne": "4 temps par accord. Compte les mesures à voix basse : « 1-2-3-4, 2-2-3-4… ».",
+              "tab": "tempo=84 mesure=4/4 feel=straight\n| [-2 -3 -4]:4 | [-2 -3 -4]:4 | [-2 -3 -4]:4 | [-2 -3 -4]:4 | [4 5 6]:4 | [4 5 6]:4 | [-2 -3 -4]:4 | [-2 -3 -4]:4 | [-4 -5 -6]:4 | [4 5 6]:4 | [-2 -3 -4]:4 | [-4 -5 -6]:4 |"
+            },
+            {
+              "titre": "La grille en chugging shuffle",
+              "consigne": "Même grille, accords en croches « longue-brève ». Tiens jusqu’au bout !",
+              "tab": "tempo=84 mesure=4/4 feel=shuffle\n| [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 | [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 | [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 | [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 | [4 5 6]:0.5 [4 5 6]:0.5 [4 5 6]:0.5 [4 5 6]:0.5 [4 5 6]:0.5 [4 5 6]:0.5 [4 5 6]:0.5 [4 5 6]:0.5 | [4 5 6]:0.5 [4 5 6]:0.5 [4 5 6]:0.5 [4 5 6]:0.5 [4 5 6]:0.5 [4 5 6]:0.5 [4 5 6]:0.5 [4 5 6]:0.5 | [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 | [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 | [-4 -5 -6]:0.5 [-4 -5 -6]:0.5 [-4 -5 -6]:0.5 [-4 -5 -6]:0.5 [-4 -5 -6]:0.5 [-4 -5 -6]:0.5 [-4 -5 -6]:0.5 [-4 -5 -6]:0.5 | [4 5 6]:0.5 [4 5 6]:0.5 [4 5 6]:0.5 [4 5 6]:0.5 [4 5 6]:0.5 [4 5 6]:0.5 [4 5 6]:0.5 [4 5 6]:0.5 | [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 | [-4 -5 -6]:0.5 [-4 -5 -6]:0.5 [-4 -5 -6]:0.5 [-4 -5 -6]:0.5 [-4 -5 -6]:0.5 [-4 -5 -6]:0.5 [-4 -5 -6]:0.5 [-4 -5 -6]:0.5 |"
+            },
+            {
+              "titre": "Avec le quick change",
+              "consigne": "Mesure 2 sur le Do (soufflé). Écoute la différence.",
+              "tab": "tempo=84 mesure=4/4 feel=shuffle\n| [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 | [4 5 6]:0.5 [4 5 6]:0.5 [4 5 6]:0.5 [4 5 6]:0.5 [4 5 6]:0.5 [4 5 6]:0.5 [4 5 6]:0.5 [4 5 6]:0.5 | [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 | [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 | [4 5 6]:0.5 [4 5 6]:0.5 [4 5 6]:0.5 [4 5 6]:0.5 [4 5 6]:0.5 [4 5 6]:0.5 [4 5 6]:0.5 [4 5 6]:0.5 | [4 5 6]:0.5 [4 5 6]:0.5 [4 5 6]:0.5 [4 5 6]:0.5 [4 5 6]:0.5 [4 5 6]:0.5 [4 5 6]:0.5 [4 5 6]:0.5 | [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 | [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 | [-4 -5 -6]:0.5 [-4 -5 -6]:0.5 [-4 -5 -6]:0.5 [-4 -5 -6]:0.5 [-4 -5 -6]:0.5 [-4 -5 -6]:0.5 [-4 -5 -6]:0.5 [-4 -5 -6]:0.5 | [4 5 6]:0.5 [4 5 6]:0.5 [4 5 6]:0.5 [4 5 6]:0.5 [4 5 6]:0.5 [4 5 6]:0.5 [4 5 6]:0.5 [4 5 6]:0.5 | [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 [-2 -3 -4]:0.5 | [-4 -5 -6]:0.5 [-4 -5 -6]:0.5 [-4 -5 -6]:0.5 [-4 -5 -6]:0.5 [-4 -5 -6]:0.5 [-4 -5 -6]:0.5 [-4 -5 -6]:0.5 [-4 -5 -6]:0.5 |"
+            }
+          ],
+          "erreurs": [
+            "Se perdre dans les mesures : compte, ou regarde le numéro de mesure qui s’allume.",
+            "Accords soufflés trop forts par rapport aux aspirés."
+          ],
+          "criteres": [
+            "Je joue la grille complète sans me perdre.",
+            "Je sais réciter I I I I / IV IV I I / V IV I I."
+          ],
+          "verifie": true,
+          "sources": [
+            "https://en.wikipedia.org/wiki/Twelve-bar_blues",
+            "https://forum.harmonica.com/t/12-bar-blues-chord-progression-the-basics-for-harmonica-nerds-only/5442",
+            "https://www.bluesharmonica.com/chords_12_bar_blues",
+            "https://www.learntheharmonica.com/post/first-12-bar-blues-on-harmonica",
+            "https://en.wikipedia.org/wiki/V%E2%80%93IV%E2%80%93I_turnaround",
+            "https://forum.harmonica.com/t/what-is-a-turnaround/7354"
+          ]
+        },
+        {
+          "id": "D3",
+          "titre": "Les notes du blues, sans bend",
+          "duree": "10 min",
+          "objectif": "Improviser déjà avec 5 notes sûres en 2e position.",
+          "explication": [
+            "La gamme blues en 2e position demande des bends (module E). Mais **5 de ses notes sont là sans bend** : **-2 4 -4 -5 6** (Sol Do Ré Fa Sol). Avec elles, tu ne peux presque pas « sonner faux » sur une grille en Sol.",
+            "Le **-3 non bendé** (Si) sonne **majeur et joyeux** : très bien sur l’accord de Sol, plus délicat sur le Do. La note « bleue » (Si♭) s’obtient en bendant le -3 : ce sera pour le module E.",
+            "Commence et finis tes phrases sur **-2**. Laisse des silences : une phrase courte et sûre vaut mieux qu’un flot de notes."
+          ],
+          "exercices": [
+            {
+              "titre": "Les 5 notes, aller-retour",
+              "consigne": "Shuffle lent. Écoute comme chaque note « colle » au blues.",
+              "tab": "tempo=80 mesure=4/4 feel=shuffle\n| -2:1 4:1 -4:1 -5:1 | 6:2 -5:1 -4:1 | 4:1 -2:3 |",
+              "micro": true
+            },
+            {
+              "titre": "Lick n° 1",
+              "consigne": "Une phrase, un silence, une réponse. Original, écrit pour l’appli.",
+              "tab": "tempo=84 mesure=4/4 feel=shuffle\n| -4:0.5 4:0.5 -2:1 r:2 | -5:0.5 -4:0.5 4:0.5 -4:0.5 -2:2 |",
+              "micro": true
+            },
+            {
+              "titre": "Lick n° 2 (avec le -3 naturel)",
+              "consigne": "Le -3 apporte une couleur majeure, puis on redescend à la maison.",
+              "tab": "tempo=84 mesure=4/4 feel=shuffle\n| -2:0.5 -3:0.5 -4:1 -3:0.5 -2:0.5 r:1 | 6:1 -5:0.5 -4:0.5 -2:2 |",
+              "micro": true
+            }
+          ],
+          "erreurs": [
+            "Jouer sans s’arrêter : le blues respire.",
+            "Finir une phrase sur une note « en l’air » (-5) : reviens au -2."
+          ],
+          "criteres": [
+            "Je joue les deux licks au tempo.",
+            "J’improvise 4 mesures avec les 5 notes et je finis sur -2."
+          ],
+          "micro": true,
+          "verifie": true,
+          "sources": [
+            "https://www.learntheharmonica.com/post/play-blues-scale-on-harmonica",
+            "https://www.learntheharmonica.com/post/harmonica-scales-1st-2nd-3rd-positions",
+            "https://forum.harmonica.com/t/where-to-use-the-blues-scale/19773",
+            "https://forum.harmonica.com/t/blues-harmonica-soloing-improvisation-theory-2nd-position/7727"
+          ]
+        },
+        {
+          "id": "D4",
+          "titre": "Ta première grille en notes seules",
+          "duree": "10–12 min",
+          "objectif": "Jouer un riff qui suit les 3 accords de la grille, en shuffle.",
+          "explication": [
+            "On transforme la grille en **riff** : le même petit motif, posé sur chaque accord. Sur le **I** autour du **-2**, sur le **IV** autour du **4**, sur le **V** autour du **-4**.",
+            "Le motif monte l’accord puis redescend d’une note : « **da, da-di, da, di** ». Il est original (écrit pour l’appli).",
+            "Commence à **60 %** de vitesse en mode « J’écoute », puis « À toi » : le micro te dira si tu glisses sur le mauvais trou."
+          ],
+          "exercices": [
+            {
+              "titre": "Le riff sur toute la grille",
+              "consigne": "12 mesures. Les numéros de mesure s’allument : suis-les.",
+              "tab": "tempo=84 mesure=4/4 feel=shuffle\n| -2:1 -2:0.5 -3:0.5 -4:1 -3:1 | -2:1 -2:0.5 -3:0.5 -4:1 -3:1 | -2:1 -2:0.5 -3:0.5 -4:1 -3:1 | -2:1 -2:0.5 -3:0.5 -4:1 -3:1 | 4:1 4:0.5 5:0.5 6:1 5:1 | 4:1 4:0.5 5:0.5 6:1 5:1 | -2:1 -2:0.5 -3:0.5 -4:1 -3:1 | -2:1 -2:0.5 -3:0.5 -4:1 -3:1 | -4:1 -4:0.5 -5:0.5 -6:1 -5:1 | 4:1 4:0.5 5:0.5 6:1 5:1 | -2:1 -2:0.5 -3:0.5 -4:1 -3:1 | -4:1 -5:1 -4:1 r:1 |",
+              "micro": true
+            },
+            {
+              "titre": "La fin",
+              "consigne": "Pour terminer un blues : une petite descente et l’accord de Sol.",
+              "tab": "tempo=84 mesure=4/4 feel=shuffle\n| -2:0.5 -3:0.5 -4:0.5 -3:0.5 -2:2 | [-2 -3 -4]:4 |"
+            }
+          ],
+          "erreurs": [
+            "Ne pas changer de zone à la mesure 5 (le IV) : le riff doit « suivre » l’accord.",
+            "Perdre le shuffle sur les croches."
+          ],
+          "criteres": [
+            "Je joue les 12 mesures sans m’arrêter à 80 % de vitesse.",
+            "Score « À toi » d’au moins 70 %."
+          ],
+          "micro": true,
+          "verifie": true,
+          "sources": [
+            "https://en.wikipedia.org/wiki/Twelve-bar_blues",
+            "https://www.learntheharmonica.com/post/first-12-bar-blues-on-harmonica",
+            "https://www.bluesharmonica.com/chords_12_bar_blues",
+            "https://en.wikipedia.org/wiki/Swung_note"
+          ]
+        }
+      ]
     },
     {
       "id": "E",
       "titre": "Les bends",
       "sousTitre": "Faire pleurer l'harmonica",
       "icone": "🔥",
-      "aVenir": "Phase 2",
-      "lecons": []
+      "lecons": [
+        {
+          "id": "E1",
+          "titre": "Comprendre le bend : le 4 aspiré",
+          "duree": "10 min (à répéter chaque jour)",
+          "objectif": "Faire descendre le 4 aspiré d’un demi-ton, volontairement.",
+          "explication": [
+            "Un **bend** abaisse une note **sans changer de trou**, en changeant la forme de l’intérieur de la bouche. Ce n’est **pas** une question de force : on n’aspire pas plus fort.",
+            "Sur un harmonica en Do, on bende en **aspirant sur les trous 1 à 6** et en **soufflant sur les trous 8 à 10** (voir la grille dans l’onglet Harmonica).",
+            "On commence souvent par le **-4** : un seul demi-ton à trouver. Méthode : joue un -4 propre, puis fais glisser la voyelle de « **a** » vers « **ou** » (ou dis « **kuh** ») : la **langue recule**, l’espace dans la bouche change, la note descend.",
+            "Garde le **souffle doux**, va **lentement**, et vérifie avec l’accordeur (onglet Harmonica) ou en mode « Pas à pas » : le micro te dit si le bend est absent, trop court ou trop profond.",
+            "C’est normal que ça prenne **des jours, voire des semaines**. Quelques minutes par jour valent mieux qu’une longue séance qui fatigue les anches."
+          ],
+          "exercices": [
+            {
+              "titre": "-4 → -4' → -4",
+              "consigne": "Mode « Pas à pas » conseillé : le micro attend que la note soit juste avant de passer à la suivante.",
+              "tab": "tempo=56 mesure=4/4 feel=straight\n| -4:2 -4':2 | -4:2 -4':2 | -4:1 -4':1 -4:2 | r:4 |",
+              "micro": true
+            },
+            {
+              "titre": "Le « pleur »",
+              "consigne": "Attaque le -4 et laisse-le tomber lentement vers le bend.",
+              "tab": "tempo=56 mesure=4/4 feel=straight\n| -4:1 -4':3 | -4:4 |",
+              "micro": true
+            }
+          ],
+          "erreurs": [
+            "Aspirer plus fort : la note s’étrangle sans descendre.",
+            "Pincer les lèvres : le bend vient de l’intérieur de la bouche (langue, gorge).",
+            "S’acharner 30 minutes : les anches et les lèvres fatiguent."
+          ],
+          "criteres": [
+            "J’obtiens le -4' 3 fois sur 5 en mode « Pas à pas »."
+          ],
+          "micro": true,
+          "verifie": true,
+          "sources": [
+            "https://www.learntheharmonica.com/post/how-to-bend-harmonica-notes",
+            "https://www.learntheharmonica.com/post/harmonica-bending-for-beginners",
+            "https://www.learntheharmonica.com/post/7-tips-for-bending-on-harmonica-beginner-lesson",
+            "https://www.learntheharmonica.com/post/top-5-bending-mistakes-on-harmonica",
+            "https://www.harmonica.com/how-to-bend-harmonica/",
+            "https://musescore.com/articles/materials/harmonica/harmonica-bending",
+            "https://www.learntheharmonica.com/post/which-notes-will-bend-on-harmonica",
+            "https://forum.harmonica.com/t/whats-your-experience-learning-draw-bends/6869"
+          ]
+        },
+        {
+          "id": "E2",
+          "titre": "Les bends du 1 et du 6",
+          "duree": "10 min",
+          "objectif": "Bender le 1 aspiré et le 6 aspiré d’un demi-ton.",
+          "explication": [
+            "Comme le -4, les trous **1 et 6** ne descendent que d’**un demi-ton** (Ré → Ré♭ au trou 1, La → La♭ au trou 6).",
+            "Le **-1** est grave : il demande **plus d’espace** dans la bouche, une voyelle plus « sombre » et un souffle **très doux**.",
+            "Le **-6** est plus aigu : l’espace à trouver est **plus petit**, plus vers l’avant de la langue.",
+            "Astuce de dépannage : incliner légèrement l’arrière de l’harmonica vers le haut aide parfois à trouver la sensation. Ce n’est qu’une béquille : le but reste de bender sans."
+          ],
+          "exercices": [
+            {
+              "titre": "Le 1 aspiré",
+              "consigne": "Très lentement. Si rien ne bouge, reviens au -4 pour retrouver la sensation.",
+              "tab": "tempo=56 mesure=4/4 feel=straight\n| -1:2 -1':2 | -1:2 -1':2 | -1:4 |",
+              "micro": true
+            },
+            {
+              "titre": "Le 6 aspiré",
+              "consigne": "Plus petit mouvement que pour le -4.",
+              "tab": "tempo=56 mesure=4/4 feel=straight\n| -6:2 -6':2 | -6:2 -6':2 | -6:4 |",
+              "micro": true
+            },
+            {
+              "titre": "Glissé vers la note",
+              "consigne": "On attaque bendé et on « remonte » vers la note : effet très vocal.",
+              "tab": "tempo=66 mesure=4/4 feel=straight\n| -4':0.5 -4:1.5 -1':0.5 -1:1.5 | -6':0.5 -6:1.5 6:2 |",
+              "micro": true
+            }
+          ],
+          "erreurs": [
+            "Bloquer l’air dans la gorge.",
+            "Bouger l’harmonica pendant le bend (on change de trou sans le vouloir)."
+          ],
+          "criteres": [
+            "J’obtiens -1' et -6' en mode « Pas à pas »."
+          ],
+          "micro": true,
+          "verifie": true,
+          "sources": [
+            "https://www.learntheharmonica.com/post/which-notes-will-bend-on-harmonica",
+            "https://www.learntheharmonica.com/post/harmonica-bending-for-beginners",
+            "https://www.learntheharmonica.com/post/7-tips-for-bending-on-harmonica-beginner-lesson",
+            "https://www.learntheharmonica.com/post/how-to-bend-harmonica-notes",
+            "https://musescore.com/articles/materials/harmonica/harmonica-bending"
+          ]
+        },
+        {
+          "id": "E3",
+          "titre": "Trous 2 et 3 : les bends profonds",
+          "duree": "10–15 min",
+          "objectif": "Contrôler les bends de 1 et 2 demi-tons au trou 2, et de 1 à 3 demi-tons au trou 3.",
+          "explication": [
+            "Les trous **2 et 3** offrent plusieurs bends : **-2'** (Fa♯) et **-2''** (Fa) ; **-3'** (Si♭), **-3''** (La), **-3'''** (La♭).",
+            "Le **-3'** est la fameuse **note bleue** de la 2e position (Si♭ sur un blues en Sol). C’est le bend le plus utile du blues.",
+            "Plus le bend est profond, plus la langue recule et plus la voyelle est sombre (« a » → « o » → « ou »). Les bends **intermédiaires** (-3', -2') sont les plus difficiles à viser : le micro t’aide à t’arrêter au bon endroit.",
+            "Ne cherche pas la justesse parfaite d’emblée : d’abord sentir que la note descend, ensuite viser."
+          ],
+          "exercices": [
+            {
+              "titre": "La note bleue : -3'",
+              "consigne": "Le Si♭ sur un blues en Sol. Écoute-le, puis vise-le en « Pas à pas ».",
+              "tab": "tempo=56 mesure=4/4 feel=straight\n| -3:1 -3':1 -3:2 | -3':2 -2:2 |",
+              "micro": true
+            },
+            {
+              "titre": "Le trou 2 : un puis deux demi-tons",
+              "consigne": "Le -2'' (Fa) est un bend profond : grande voyelle « ou ».",
+              "tab": "tempo=56 mesure=4/4 feel=straight\n| -2:2 -2':2 | -2'':2 -2:2 |",
+              "micro": true
+            },
+            {
+              "titre": "L’escalier du trou 3",
+              "consigne": "Descends marche par marche, puis remonte.",
+              "tab": "tempo=52 mesure=4/4 feel=straight\n| -3:1 -3':1 -3'':1 -3':1 | -3:4 |",
+              "micro": true
+            }
+          ],
+          "erreurs": [
+            "Bend « à fond » à chaque fois : apprends à t’arrêter au demi-ton.",
+            "Faire monter la note en début de bend : garde l’attaque juste."
+          ],
+          "criteres": [
+            "Je distingue -3' et -3'' à l’oreille.",
+            "J’obtiens le -3' en mode « Pas à pas »."
+          ],
+          "micro": true,
+          "verifie": true,
+          "sources": [
+            "https://www.learntheharmonica.com/post/which-notes-will-bend-on-harmonica",
+            "https://www.learntheharmonica.com/post/5-steps-to-hitting-bends-in-tune",
+            "https://www.learntheharmonica.com/post/why-your-harmonica-bends-sound-bad",
+            "https://www.learntheharmonica.com/post/top-5-bending-mistakes-on-harmonica",
+            "https://www.harmonica.com/how-to-bend-harmonica/"
+          ]
+        },
+        {
+          "id": "E4",
+          "titre": "La gamme blues complète",
+          "duree": "10 min",
+          "objectif": "Jouer la gamme blues en 2e position, bends compris.",
+          "explication": [
+            "Gamme blues de Sol en 2e position : **-2 -3' 4 -4' -4 -5 6** (Sol Si♭ Do Ré♭ Ré Fa Sol).",
+            "Deux bends : la note bleue **-3'** et la « blue five » **-4'**, qui glisse vers le -4. Tu as appris les deux dans les leçons précédentes.",
+            "Ne joue pas la gamme comme un exercice de piano : chaque bend est une couleur. Le **-4' → -4** se joue souvent comme une petite plainte qui remonte."
+          ],
+          "exercices": [
+            {
+              "titre": "Montée et descente",
+              "consigne": "Une note par temps, bends bien posés.",
+              "tab": "tempo=60 mesure=4/4 feel=shuffle\n| -2:1 -3':1 4:1 -4':1 | -4:1 -5:1 6:2 | 6:1 -5:1 -4:1 -4':1 | 4:1 -3':1 -2:2 |",
+              "micro": true
+            },
+            {
+              "titre": "Lick bluesy",
+              "consigne": "Riff original avec les deux notes bleues.",
+              "tab": "tempo=76 mesure=4/4 feel=shuffle\n| -2:0.5 -3':0.5 -2:1 4:0.5 -4':0.5 -4:1 | -3':1 -2:3 |",
+              "micro": true
+            }
+          ],
+          "erreurs": [
+            "Bend trop profond sur -3' (on tombe sur le La).",
+            "Négliger le -4' : sans lui, la gamme sonne « plate »."
+          ],
+          "criteres": [
+            "Je joue la gamme blues aller-retour à 60 bpm avec au moins 75 % au micro."
+          ],
+          "micro": true,
+          "verifie": true,
+          "sources": [
+            "https://www.learntheharmonica.com/post/play-blues-scale-on-harmonica",
+            "https://forum.harmonica.com/t/where-to-use-the-blues-scale/19773",
+            "https://www.learntheharmonica.com/post/harmonica-scales-1st-2nd-3rd-positions"
+          ]
+        },
+        {
+          "id": "E5",
+          "titre": "Vibrato et effets de main",
+          "duree": "8 min",
+          "objectif": "Donner de la vie aux notes longues avec les mains (wah, tremolo) et découvrir le vibrato.",
+          "explication": [
+            "Le **wah-wah** : la main droite forme une **coupe** derrière l’harmonica. Ferme-la (son sourd), ouvre-la (son clair) : « **ou-a** ». C’est l’effet le plus simple et le plus spectaculaire.",
+            "Le **tremolo de main** : ouvre et ferme la coupe rapidement et régulièrement. Il fait varier surtout le **volume** et le timbre.",
+            "Le **vibrato** au sens strict fait varier la **hauteur**. Le plus courant chez les joueurs de blues vient de la **gorge** (vibrato de gorge) ; il demande d’abord des bends à l’aise. On le découvre ici, on le travaille plus tard.",
+            "Règle d’or : l’effet sert la note. Commence lent et régulier (2 « wah » par temps au maximum)."
+          ],
+          "exercices": [
+            {
+              "titre": "Wah-wah sur notes longues",
+              "consigne": "Main fermée au début de chaque note, ouvre-la sur 2 temps. Le micro n’évalue pas cet exercice.",
+              "tab": "tempo=60 mesure=4/4 feel=straight\n| -4:4 | -4:4 | -2:4 | -2:4 |"
+            },
+            {
+              "titre": "Accord + wah",
+              "consigne": "Le fameux « wah » sur l’accord de Sol : ferme… ouvre !",
+              "tab": "tempo=72 mesure=4/4 feel=shuffle\n| [-2 -3 -4]:2 [-2 -3 -4]:2 | [-2 -3 -4]:2 [-2 -3 -4]:2 | [-2 -3 -4]:4 | r:4 |"
+            }
+          ],
+          "erreurs": [
+            "Bouger l’harmonica en même temps que la main.",
+            "Wah trop rapide et irrégulier."
+          ],
+          "criteres": [
+            "J’entends nettement la différence main ouverte / fermée.",
+            "Je fais un tremolo régulier sur 4 temps."
+          ],
+          "verifie": true,
+          "sources": [
+            "https://www.learntheharmonica.com/post/hand-wah-lesson",
+            "https://www.learntheharmonica.com/post/tremolo-hand-wah-harmonica-lesson",
+            "https://www.harmonica.com/throat-vibrato/",
+            "https://forum.harmonica.com/t/3-types-of-vibrato/11794",
+            "https://support.harmonica.com/article/97-help-with-harmonica-throat-vibrato"
+          ]
+        }
+      ]
     },
     {
       "id": "F",
       "titre": "Improviser",
       "sousTitre": "Questions/réponses, riffs, jam",
       "icone": "🎤",
-      "aVenir": "Phase 2",
-      "lecons": []
+      "lecons": [
+        {
+          "id": "F1",
+          "titre": "Questions / réponses",
+          "duree": "10 min",
+          "objectif": "Construire une phrase en deux parties : une question, puis une réponse.",
+          "explication": [
+            "Le blues fonctionne comme une **conversation** (« appel et réponse ») : une phrase pose une question, la suivante y répond.",
+            "Truc simple : la **question finit « en l’air »** (sur -4 ou -5), la **réponse revient à la maison** (-2).",
+            "Sur une grille, chaque phrase dure souvent **2 mesures** : on joue pendant environ une mesure, on laisse la mesure suivante respirer.",
+            "Exercice : l’appli joue la question, tu inventes la réponse dans le silence. Puis l’inverse."
+          ],
+          "exercices": [
+            {
+              "titre": "Question puis réponse",
+              "consigne": "Mesures 1-2 : la question (finit sur -4). Mesures 3-4 : la réponse (finit sur -2).",
+              "tab": "tempo=84 mesure=4/4 feel=shuffle\n| -2:0.5 -3:0.5 -4:1 -4:1 r:1 | r:4 | -5:0.5 -4:0.5 4:1 -2:1 r:1 | r:4 |",
+              "micro": true
+            },
+            {
+              "titre": "À toi de répondre",
+              "consigne": "L’appli pose la question ; les mesures 3-4 sont vides : invente ta réponse avec -2 4 -4 -5 6.",
+              "tab": "tempo=84 mesure=4/4 feel=shuffle\n| -2:0.5 -3':0.5 -2:1 4:1 -4:1 | r:4 | r:4 | r:4 |"
+            }
+          ],
+          "erreurs": [
+            "Remplir tous les silences.",
+            "Réponses qui finissent ailleurs que sur -2."
+          ],
+          "criteres": [
+            "J’enchaîne 4 questions/réponses sans m’arrêter."
+          ],
+          "micro": true,
+          "verifie": true,
+          "sources": [
+            "https://en.wikipedia.org/wiki/Call_and_response_(music)",
+            "https://forum.harmonica.com/t/blues-harmonica-soloing-improvisation-theory-2nd-position/7727",
+            "https://www.harmonica.com/6-blues-riffs/"
+          ]
+        },
+        {
+          "id": "F2",
+          "titre": "Riffs à avoir sous les doigts",
+          "duree": "15 min (sur plusieurs jours)",
+          "objectif": "Mémoriser 6 riffs courts à recycler en improvisation.",
+          "explication": [
+            "Ces riffs sont **originaux** (écrits pour l’appli), construits avec la gamme blues de la 2e position. Ils ne copient aucun enregistrement.",
+            "Apprends-en **un par jour** : écoute, « Pas à pas », puis « À toi » à 70 %, puis 100 %.",
+            "En jam, un riff sert de **brique** : tu peux le jouer tel quel, le raccourcir, le décaler d’un temps, ou en changer la fin."
+          ],
+          "exercices": [
+            {
+              "titre": "Riff 1 · La réponse de base",
+              "consigne": "Note bleue et retour à la maison.",
+              "tab": "tempo=84 mesure=4/4 feel=shuffle\n| -2:0.5 -3':0.5 -2:1 r:2 | 4:0.5 -3':0.5 -2:3 |",
+              "micro": true
+            },
+            {
+              "titre": "Riff 2 · Le cri du 4",
+              "consigne": "On attaque le -4 bendé et on le relâche.",
+              "tab": "tempo=84 mesure=4/4 feel=shuffle\n| -4':0.5 -4:1.5 4:1 -3':1 | -2:4 |",
+              "micro": true
+            },
+            {
+              "titre": "Riff 3 · La descente",
+              "consigne": "Toute la gamme blues, du 6 au -2.",
+              "tab": "tempo=80 mesure=4/4 feel=shuffle\n| 6:1 -5:0.5 -4:0.5 -4':0.5 4:0.5 -3':1 | -2:4 |",
+              "micro": true
+            },
+            {
+              "titre": "Riff 4 · Accord et note",
+              "consigne": "Alterne l’accord grave et la note seule (bouche un peu plus ouverte pour l’accord).",
+              "tab": "tempo=84 mesure=4/4 feel=shuffle\n| [-1 -2 -3]:1 -2:1 [-1 -2 -3]:1 -2:1 | -3':0.5 -2:3.5 |"
+            },
+            {
+              "titre": "Riff 5 · La montée",
+              "consigne": "Monte l’accord de Sol jusqu’au 6, puis redescends.",
+              "tab": "tempo=84 mesure=4/4 feel=shuffle\n| -2:0.5 -3:0.5 -4:0.5 -5:0.5 6:2 | -5:1 -4:1 -2:2 |",
+              "micro": true
+            },
+            {
+              "titre": "Riff 6 · Le turnaround",
+              "consigne": "Pour la mesure 12 : une descente qui finit sur l’accord du V.",
+              "tab": "tempo=80 mesure=4/4 feel=shuffle\n| 6:0.5 -5:0.5 -4:0.5 4:0.5 -3':0.5 -2:0.5 -1:1 | [-4 -5 -6]:4 |"
+            }
+          ],
+          "erreurs": [
+            "Vouloir tout apprendre en une séance.",
+            "Jouer les riffs sans shuffle."
+          ],
+          "criteres": [
+            "Je joue 4 riffs de mémoire.",
+            "Score « À toi » ≥ 70 % sur les riffs à note seule."
+          ],
+          "micro": true,
+          "verifie": true,
+          "sources": [
+            "https://www.learntheharmonica.com/post/play-blues-scale-on-harmonica",
+            "https://www.harmonica.com/6-blues-riffs/",
+            "https://www.learntheharmonica.com/post/5-easy-beginner-blues-harmonica-licks",
+            "https://www.harmonica.com/3-stupidly-simple-blues-harmonica-riffs/"
+          ]
+        },
+        {
+          "id": "F3",
+          "titre": "Jam sur un blues en Sol",
+          "duree": "10–15 min",
+          "objectif": "Improviser sur l’accompagnement de 12 mesures en Sol.",
+          "explication": [
+            "Ouvre l’onglet **Jam** : basse, batterie et accords jouent une grille de blues en **Sol**, en shuffle. Le numéro de la mesure et l’accord en cours s’affichent.",
+            "Plan pour ta première jam : **tour 1** en accords (chugging) ; **tour 2** questions/réponses avec les 5 notes sans bend ; **tour 3** tes riffs du F2 ; **tour 4** finis sur le -2 tenu.",
+            "Sur le **IV (Do)**, appuie-toi sur **4** et **-5** ; sur le **V (Ré)**, sur **-4** ; sur le **I (Sol)**, sur **-2** et **6**.",
+            "Commence lentement (tempo 70-80) et monte quand tu te sens à l’aise."
+          ],
+          "lien": {
+            "href": "#/jam",
+            "texte": "🎸 Ouvrir l’accompagnement (Jam)"
+          },
+          "exercices": [
+            {
+              "titre": "Un tour d’exemple",
+              "consigne": "Une idée de solo sur 12 mesures, avec des silences. Écoute-la, puis improvise la tienne dans l’onglet Jam.",
+              "tab": "tempo=80 mesure=4/4 feel=shuffle\n| -2:0.5 -3':0.5 -2:1 r:2 | r:4 | -4':0.5 -4:1.5 4:1 -3':1 | -2:4 | 4:1 4:0.5 5:0.5 6:1 5:1 | r:4 | -2:0.5 -3':0.5 -2:1 r:2 | r:4 | -4:1 -4:0.5 -5:0.5 -6:1 -5:1 | 4:1 -4:1 4:1 r:1 | -3':0.5 -2:3.5 | [-4 -5 -6]:4 |",
+              "micro": true
+            }
+          ],
+          "erreurs": [
+            "Jouer tout le temps : laisse de la place à l’accompagnement.",
+            "Perdre la grille : regarde le compteur de mesures."
+          ],
+          "criteres": [
+            "Je tiens 3 tours de grille en improvisant.",
+            "Je reviens sur -2 à la fin de chaque tour."
+          ],
+          "micro": true,
+          "verifie": true,
+          "sources": [
+            "https://www.learntheharmonica.com/post/first-12-bar-blues-on-harmonica",
+            "https://www.bluesharmonica.com/backing_jam_tracks_web",
+            "https://forum.harmonica.com/t/blues-harmonica-soloing-improvisation-theory-2nd-position/7727",
+            "https://en.wikipedia.org/wiki/Twelve-bar_blues"
+          ]
+        }
+      ]
     }
   ]
 }

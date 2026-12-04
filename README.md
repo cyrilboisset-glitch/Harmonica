@@ -9,7 +9,13 @@ Appli web mobile (PWA, hors-ligne, installable) en français pour apprendre l'**
   - **À toi** : tu joues en rythme sur le clic ; chaque note est notée ✓/✗, bilan et conseil à la fin, bouton pour boucler la mesure la plus difficile.
   - **Quelle note je joue ?** (page Harmonica) et **calibrage** (bruit ambiant + accord réel de ton harmonica) dans les Réglages.
   - Notes isolées uniquement : les accords ne sont pas vérifiés.
-- **Parcours débutant** en petites étapes validées (modules A → F), progression enregistrée sur l'appareil.
+- **Parcours complet** : 25 leçons en 6 modules, débloquées dans l'ordre (option « Tout débloquer ») :
+  A prise en main · B premières notes et chugging · C 1re position et mélodies du domaine public · D 2e position, grille de 12 mesures, shuffle · E bends, gamme blues, effets de main · F questions/réponses, riffs, jam.
+- **17 morceaux** de blues jouables sur harmonica en Do (3 niveaux, débloqués après les modules D, E et F) : fiche (tonalité, position, harmonica, techniques, mot du prof), **arrangement simplifié original** de quelques mesures, liens de **recherche** YouTube/Deezer, lien vers une version complète gratuite, sources, case « appris ».
+- **Jam** : accompagnement synthétisé (basse boogie, batterie, accords) sur une grille de 12 mesures en Sol, shuffle ou droit, quick change, tempo 60–140, mixage ; l'accord en cours et les notes conseillées s'affichent sur le schéma.
+- **Séance du jour** (10–15 min) : échauffement, notes propres, leçon du jour, révision, morceau ou jam ; minuteurs, calendrier des jours pratiqués et série.
+- **Appli Android (APK)** : coque WebView qui embarque l'appli, micro et écran allumé compris (`android/`).
+- **Rien d'inventé** : tout ce qui n'est pas confirmé par une source porte un badge « À vérifier » / « Rythme à vérifier », et la liste complète est dans *Réglages → À vérifier*.
 
 ## Lancer en local
 
@@ -43,6 +49,7 @@ tempo=80 mesure=4/4 feel=straight
 
 ## Contenu
 
+- `data/morceaux.json` : les morceaux (`verifie` = tonalité/harmonica/position confirmés ; `aVerifier` = ce qui reste à confirmer ; `exclus` = morceaux écartés car joués sur un autre harmonica). Les tabs sont des arrangements originaux, sans paroles.
 - `data/lecons.json` : le parcours. Chaque leçon a `verifie` (true/false) et `sources` (URLs). Une leçon non vérifiée affiche un badge « À vérifier ».
 - `js/theory.js` : accordage, fréquences (tempérament égal, La4 = 440 Hz, approximation) et table de profondeur de bends **sourcée**, contrôlée par les tests contre la règle physique (« la note la plus haute du trou descend jusqu'à un demi-ton au-dessus de la plus basse »).
 
@@ -61,11 +68,13 @@ css/style.css                             design « club de blues »
 js/theory.js, js/tab.js                   logique pure (testée sous Node)
 js/audio/engine.js                        synthèse d'harmonica, clic
 js/audio/player.js                        planificateur (anticipation sur AudioContext.currentTime)
+js/audio/backing.js                       accompagnement de la jam (12 mesures en Sol)
 js/audio/pitch.js, js/audio/mic.js        détection de hauteur (MPM), capture micro, calibrage
 js/correction.js                          le « prof » : évaluation des notes et conseils
 js/ui/harmonica.js, js/ui/tabplayer.js    schéma SVG, lecteur
 js/app.js, js/store.js                    vues, routeur, progression
-data/lecons.json                          contenu
+data/lecons.json, data/morceaux.json      contenu
+android/                                  coque Android (WebView) et script de construction de l'APK
 scripts/validate-tabs.mjs                 validation du contenu
 tests/                                    tests unitaires, E2E, audio
 ```
@@ -74,9 +83,24 @@ tests/                                    tests unitaires, E2E, audio
 
 - [x] Phase 1 : structure, schéma interactif, lecteur de tabs, tests, modules A et B
 - [x] Phase 2a : correction par le micro (pas à pas, à toi, accordeur, calibrage)
-- [ ] Phase 2b : modules C à F, fond de blues 12 mesures, routine quotidienne
-- [ ] Phase 3 : les morceaux (niveaux 1 à 3)
+- [x] Phase 2b : modules C à F, jam 12 mesures, séance du jour
+- [x] Phase 3 : 17 morceaux (niveaux 1 à 3)
+- [x] APK Android
 
 ## Déploiement GitHub Pages
 
-Le workflow `.github/workflows/pages.yml` lance les tests puis publie le site à chaque push sur `main`. À activer une fois : *Settings → Pages → Source : GitHub Actions*.
+Le site est 100 % statique : il suffit de publier la racine du dépôt.
+
+- **Le plus simple** : *Settings → Pages → Build and deployment → Source : Deploy from a branch*, choisir la branche et le dossier `/ (root)`, puis *Save*. L'adresse sera `https://<utilisateur>.github.io/<dépôt>/`.
+- **Avec les tests** : le workflow `.github/workflows/pages.yml` lance les tests puis publie à chaque push sur `main` (choisir alors *Source : GitHub Actions*).
+
+Le micro exige une page en **https** : c'est le cas sur GitHub Pages.
+
+## APK Android
+
+```bash
+# outils (Ubuntu) : apt-get install aapt dalvik-exchange zipalign apksigner android-sdk-platform-23 default-jdk python3-pil
+bash android/build-apk.sh      # → android/build/harmonica-blues.apk
+```
+
+L’APK embarque l’appli web, servie depuis une adresse https locale (`https://appassets.androidplatform.net/`), ce qui autorise le micro ; tout fonctionne hors-ligne. Il demande l'autorisation du micro au premier usage et garde l'écran allumé pendant la lecture. La clé de signature est générée dans `android/keystore/` (non versionnée) : **garde-la** pour pouvoir installer les mises à jour par-dessus. Installation : copier l'APK sur le téléphone et autoriser « sources inconnues ».
