@@ -198,23 +198,29 @@ export function playNotes(notes, when, duration, gain = 1) {
   return voices;
 }
 
-/** Clic de métronome (accent = premier temps). */
+/** Clic de métronome (accent = premier temps). Son de bois bruité, peu « musical » :
+ *  il ne ressemble à aucune note de l'harmonica (pour ne pas tromper le micro). */
 export function click(when, accent = false) {
   const t = Math.max(when, ctx.currentTime);
-  const o = ctx.createOscillator();
-  o.type = 'triangle';
-  o.frequency.value = accent ? 1760 : 1320;
+  const n = ctx.createBufferSource();
+  n.buffer = noiseBuf;
+  const bp = ctx.createBiquadFilter();
+  bp.type = 'bandpass';
+  bp.frequency.value = accent ? 3200 : 2400;
+  bp.Q.value = 1.2;
   const g = ctx.createGain();
   g.gain.setValueAtTime(0, t);
-  g.gain.linearRampToValueAtTime(accent ? 0.55 : 0.35, t + 0.002);
-  g.gain.exponentialRampToValueAtTime(0.0008, t + 0.06);
-  o.connect(g);
+  g.gain.linearRampToValueAtTime(accent ? 1.1 : 0.7, t + 0.001);
+  g.gain.exponentialRampToValueAtTime(0.001, t + 0.045);
+  n.connect(bp);
+  bp.connect(g);
   g.connect(clickBus);
-  o.start(t);
-  o.stop(t + 0.08);
+  n.start(t, Math.random());
+  n.stop(t + 0.06);
   return {
+    when: t,
     kill() {
-      try { o.stop(ctx.currentTime); } catch { /* déjà arrêté */ }
+      try { n.stop(ctx.currentTime); } catch { /* déjà arrêté */ }
     },
   };
 }

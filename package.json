@@ -8,6 +8,6 @@
     "start": "python3 -m http.server 8080",
     "test": "node --test tests/*.test.mjs && node scripts/validate-tabs.mjs",
     "validate": "node scripts/validate-tabs.mjs",
-    "e2e": "node tests/e2e.mjs"
+    "e2e": "node tests/e2e.mjs && node tests/audio.e2e.mjs && node tests/mic.e2e.mjs"
   }
 }

@@ -1,6 +1,8 @@
 // Application : routeur (hash), vues, progression.
 import * as store from './store.js';
 import * as engine from './audio/engine.js';
+import * as mic from './audio/mic.js';
+import { createLive, createMicGate, createCalibration, positionsNaturelles } from './ui/micui.js';
 import { createHarmonica } from './ui/harmonica.js';
 import { createTabPlayer, stopAll } from './ui/tabplayer.js';
 import { nomFrancais, BEND_MAX_ASPIRE, BEND_MAX_SOUFFLE, SOURCES_BENDS, SOURCES_ACCORDAGE, SOURCES_POSITIONS, noteInfo } from './theory.js';
@@ -183,7 +185,7 @@ function vueLecon(id) {
         <div class="tp-badges">
           <span class="badge">⏱ ${esc(l.duree)}</span>
           ${l.verifie ? '<span class="badge badge-ok">✓ Sourcé</span>' : '<span class="badge badge-warn">À vérifier</span>'}
-          ${l.micro ? '<span class="badge">🎤 Micro : phase 2</span>' : ''}
+          ${l.micro ? '<span class="badge badge-mic">🎤 Correction par le micro</span>' : ''}
         </div>
       </div>
     </header>
@@ -212,7 +214,7 @@ function vueLecon(id) {
   const exos = el.querySelector('.exos');
   (l.exercices || []).forEach((ex, i) => {
     const card = h(`<div class="card exo"><div class="exo-head"><span class="exo-num">${i + 1}</span><div><h3>${esc(ex.titre)}</h3><p>${md(ex.consigne)}</p></div></div></div>`);
-    const tp = createTabPlayer({ tab: ex.tab, verifie: l.verifie, rythmeVerifie: ex.rythmeVerifie !== false, micro: !!ex.micro });
+    const tp = createTabPlayer({ tab: ex.tab, verifie: l.verifie, rythmeVerifie: ex.rythmeVerifie !== false });
     card.appendChild(tp.el);
     exos.appendChild(card);
   });
@@ -253,6 +255,11 @@ function vueHarmonica() {
       <div class="seg naming"><button data-n="fr" class="${naming === 'fr' ? 'on' : ''}">Do Ré Mi</button><button data-n="en" class="${naming === 'en' ? 'on' : ''}">C D E</button></div>
     </header>
     <div class="harp-big"></div>
+    <div class="card tuner">
+      <h3>🎤 Quelle note je joue ?</h3>
+      <p class="muted">Joue une note : le trou s’entoure sur le schéma et la jauge montre ta justesse. Notes isolées uniquement.</p>
+      <div class="tuner-box"></div>
+    </div>
     <div class="card">
       <h3>Les bends disponibles</h3>
       <p class="muted">Un bend abaisse une note en changeant la forme de la bouche (module E). Profondeur maximale par trou, d’après les sources.</p>
@@ -271,6 +278,18 @@ function vueHarmonica() {
   </section>`);
   const harp = createHarmonica({ interactive: true, showNotes: true, naming, onPress: pressNote, onRelease: releaseNote });
   el.querySelector('.harp-big').appendChild(harp.el);
+  const tunerBox = el.querySelector('.tuner-box');
+  const live = createLive();
+  const branche = () => {
+    tunerBox.replaceChildren(live.el);
+    const stop = mic.ecouter((fr) => {
+      const r = live.update(fr, null);
+      harp.setPlayed(r.classe === 'note' && r.p ? (r.p.bend ? [r.p] : positionsNaturelles(r.p.midi)) : null, r.classe === 'note' ? true : null);
+    });
+    cleanup.push(stop);
+  };
+  if (mic.actif()) branche();
+  else tunerBox.appendChild(createMicGate(branche));
   el.querySelectorAll('.naming button').forEach((b) => b.addEventListener('click', () => { store.setReglage('nommage', b.dataset.n); render(); }));
 
   const grid = el.querySelector('.bend-grid');
@@ -353,20 +372,26 @@ function vueReglages() {
       <button class="btn danger reset">Réinitialiser ma progression</button>
     </div>
     <div class="card">
-      <h3>À vérifier (phase 1)</h3>
+      <h3>🎤 Micro</h3>
+      <div class="calib-box"></div>
+    </div>
+    <div class="card">
+      <h3>À vérifier</h3>
       <ul class="todo-list">
         <li>Timbre et rythme du lecteur : à valider à l’oreille sur ton téléphone.</li>
         <li>Shuffle appliqué en rapport 2:1 strict ; les vrais enregistrements de blues sont souvent un peu plus souples.</li>
         <li>Fréquences : tempérament égal, La4 = 440 Hz (approximation).</li>
+        <li>Détection micro : tolérance (± 40 cents) et latence (estimée par le navigateur + 40 ms) à confirmer sur un vrai harmonica et sur ton Xiaomi. Le calibrage ajuste le seuil de bruit et l’accord de ton harmonica.</li>
         <li>Profondeur de bend des trous 2 aspiré : une source (Musescore) ne mentionne que le demi-ton ; les autres donnent le ton entier (Sol → Fa). Table retenue : 2 demi-tons.</li>
       </ul>
     </div>
     <div class="card about">
       <h3>À propos</h3>
       <p>Appli 100 % hors-ligne : aucun compte, aucun serveur, aucun fichier audio. Tout le son est synthétisé sur ton téléphone. Ta progression reste sur l’appareil.</p>
-      <p class="muted">Version 0.1 — phase 1 (lecteur, schéma, modules A et B).</p>
+      <p class="muted">Version 0.2 — lecteur, schéma, modules A et B, correction par le micro.</p>
     </div>
   </section>`);
+  el.querySelector('.calib-box').appendChild(createCalibration());
   el.querySelector('.vol').addEventListener('input', (e) => {
     const v = Number(e.target.value) / 100;
     engine.setVolume(v);
@@ -386,7 +411,9 @@ function vueReglages() {
 }
 
 // ---------- routeur ----------
+const cleanup = [];
 function render() {
+  cleanup.splice(0).forEach((f) => f());
   stopAll();
   live.forEach((v) => v.stop());
   live.clear();
@@ -410,6 +437,14 @@ function render() {
   if (anchor) document.getElementById(anchor)?.scrollIntoView({ behavior: 'smooth' });
   else window.scrollTo(0, 0);
 }
+
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden' && mic.actif()) {
+    stopAll();
+    mic.arreter();
+    render();
+  }
+});
 
 async function init() {
   engine.setVolume(store.get().reglages.volume);

@@ -98,6 +98,7 @@ export class Player {
     // clics de décompte
     for (let i = 0; i < ci; i++) {
       this.handles.push(this.engine.click(now + 0.1 + i * this.spb, i === 0));
+      this.emit('click', now + 0.1 + i * this.spb);
     }
     this.playing = true;
     this.engine.setVoicesMuted?.(this.opts.mode === 'atoi');
@@ -149,6 +150,7 @@ export class Player {
           const absBeat = this.segBeatStart() + this.nextClickBeat;
           const accent = Math.abs(((absBeat % this.tab.beatsPerBar) + this.tab.beatsPerBar) % this.tab.beatsPerBar) < 1e-6;
           this.handles.push(this.engine.click(clickT, accent));
+          this.emit('click', clickT);
         }
         this.nextClickBeat++;
       } else {
@@ -158,7 +160,9 @@ export class Player {
           const v = this.engine.playNotes(e.notes, noteT, dur);
           if (v) this.handles.push(...v);
         }
-        this.scheduled.push({ t0: noteT, t1: noteT + dur, event: e });
+        const it = { t0: noteT, t1: noteT + dur, event: e, iteration: this.iteration };
+        this.scheduled.push(it);
+        this.emit('scheduled', it);
         this.nextItem++;
       }
     }

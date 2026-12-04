@@ -181,6 +181,9 @@ function buildSvg({ label = 'C' } = {}) {
     const glowB = el('ellipse', { cx: x + w / 2, cy: 124, rx: w * 1.05, ry: 46, fill: 'url(#hg-glow-blow)', class: 'glow glow-blow', filter: 'url(#hg-soft)' }, g);
     const glowD = el('ellipse', { cx: x + w / 2, cy: 146, rx: w * 1.05, ry: 46, fill: 'url(#hg-glow-draw)', class: 'glow glow-draw', filter: 'url(#hg-soft)' }, g);
     const core = el('rect', { x: x + 3, y: 121, width: w - 6, height: 28, rx: 4, class: 'hole-core' }, g);
+    // anneaux : note attendue (cible) et note entendue au micro
+    el('rect', { x: x - 5, y: 113, width: w + 10, height: 44, rx: 9, class: 'ring ring-target' }, g);
+    el('rect', { x: x - 2, y: 116, width: w + 4, height: 38, rx: 7, class: 'ring ring-played' }, g);
     // zones tactiles : moitié haute = souffler, moitié basse = aspirer
     const hitB = el('rect', { x: X0 + CELL * (h - 1), y: 20, width: CELL, height: 115, fill: 'transparent', class: 'hit hit-blow', 'data-hole': h, 'data-draw': '0' }, g);
     const hitD = el('rect', { x: X0 + CELL * (h - 1), y: 135, width: CELL, height: 85, fill: 'transparent', class: 'hit hit-draw', 'data-hole': h, 'data-draw': '1' }, g);
@@ -313,5 +316,25 @@ export function createHarmonica({ interactive = false, showNotes = false, naming
     wrap.addEventListener('contextmenu', (e) => e.preventDefault());
   }
 
-  return { el: wrap, highlight, clear, setActive };
+  /** Anneau pointillé sur la (les) note(s) attendue(s) — null pour effacer. */
+  function setTarget(notes) {
+    holes.forEach((x) => x.g.classList.remove('target', 'target-draw'));
+    (notes || []).forEach((n) => {
+      const x = holes[n.hole - 1];
+      x?.g.classList.add('target');
+      if (n.draw) x?.g.classList.add('target-draw');
+    });
+  }
+  /** Note(s) entendue(s) au micro : ok = juste (vert) / faux (rouge) / null = neutre. */
+  function setPlayed(notes, ok = null) {
+    holes.forEach((x) => x.g.classList.remove('played', 'played-ok', 'played-ko'));
+    (notes || []).forEach((n) => {
+      const x = holes[n.hole - 1];
+      x?.g.classList.add('played');
+      if (ok === true) x?.g.classList.add('played-ok');
+      if (ok === false) x?.g.classList.add('played-ko');
+    });
+  }
+
+  return { el: wrap, highlight, clear, setActive, setTarget, setPlayed };
 }

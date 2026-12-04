@@ -164,6 +164,13 @@ code { background: rgba(255, 255, 255, 0.07); padding: 0.05em 0.35em; border-rad
 .harp .on-blow .hole-core { fill: rgba(255, 190, 80, 0.9); }
 .harp .on-draw .hole-core { fill: rgba(120, 215, 255, 0.9); }
 .harp-interactive .hit { cursor: pointer; }
+.harp .ring { fill: none; stroke-width: 6; opacity: 0; pointer-events: none; transition: opacity 0.1s; }
+.harp .target .ring-target { opacity: 1; stroke: var(--blow); stroke-dasharray: 9 6; animation: ringpulse 1s ease-in-out infinite; }
+.harp .target-draw .ring-target { stroke: var(--draw); }
+.harp .played .ring-played { opacity: 1; stroke: #fff; }
+.harp .played-ok .ring-played { stroke: var(--ok); filter: drop-shadow(0 0 6px var(--ok)); }
+.harp .played-ko .ring-played { stroke: var(--danger); filter: drop-shadow(0 0 6px var(--danger)); }
+@keyframes ringpulse { 50% { opacity: 0.35; } }
 .harp-shine rect { animation: shine 7s ease-in-out infinite; }
 @keyframes shine { 0%, 70% { transform: translateX(0) skewX(-20deg); } 100% { transform: translateX(1400px) skewX(-20deg); } }
 
@@ -402,3 +409,73 @@ select { background: var(--surface2); color: var(--text); border: 1px solid var(
 @media (prefers-reduced-motion: reduce) {
   .harp-shine rect, .hero-harp, .playing .play-btn { animation: none; }
 }
+
+/* ====== Coach micro ====== */
+.tp-coach { display: flex; flex-direction: column; gap: 10px; }
+.mic-gate { text-align: center; padding: 6px 0; }
+.mic-gate .muted { margin: 8px 0 0; font-size: 0.82rem; }
+.mic-err { color: #ffb3a8; font-size: 0.88rem; }
+.live {
+  position: relative; display: grid; grid-template-columns: 1fr; gap: 6px; padding: 12px 14px; border-radius: 14px;
+  background: #0d0a08; border: 1px solid var(--line2); overflow: hidden;
+}
+.live-level { height: 4px; border-radius: 4px; background: rgba(255,255,255,0.07); overflow: hidden; }
+.live-level i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--ok), var(--brass2)); transition: width 0.06s; }
+.live-main { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.live-note { font-family: var(--serif); font-size: 1.7rem; font-weight: 700; min-height: 2.1rem; }
+.live-note b { font-family: var(--sans); font-weight: 900; }
+.live-note span { color: var(--muted); font-size: 1.1rem; margin-left: 4px; }
+.live-sub { color: var(--muted); font-size: 0.85rem; text-align: right; }
+.live[data-state='flou'] .live-note { color: var(--warn); }
+.live-gauge { position: relative; height: 10px; border-radius: 6px; background: linear-gradient(90deg, rgba(227,106,90,0.5), rgba(111,207,134,0.6) 35% 65%, rgba(227,106,90,0.5)); }
+.live-gauge .g-mid { position: absolute; left: 50%; top: -3px; bottom: -3px; width: 2px; background: #fff; opacity: 0.6; }
+.live-gauge i { position: absolute; top: -4px; width: 6px; height: 18px; margin-left: -3px; border-radius: 3px; background: #fff; box-shadow: 0 0 8px #fff; opacity: 0; transition: left 0.08s; }
+.live.in-tune .live-note b { color: var(--ok); }
+.live.wrong .live-note b { color: #ff8f80; }
+
+.tp-feedback:empty { display: none; }
+.tp-feedback { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; border-radius: 14px; animation: pop 0.25s ease-out; }
+.tp-feedback b { font-size: 1.05rem; }
+.tp-feedback small { color: var(--muted); margin-left: 6px; font-weight: 600; }
+.tp-feedback span { color: var(--text); font-size: 0.92rem; }
+.fb-ko { background: rgba(227, 106, 90, 0.12); border: 1px solid rgba(227, 106, 90, 0.45); }
+.fb-ko b { color: #ffb3a8; }
+.fb-ok { background: rgba(111, 207, 134, 0.1); border: 1px solid rgba(111, 207, 134, 0.4); }
+.fb-ok b { color: var(--ok); }
+@keyframes pop { from { transform: scale(0.97); opacity: 0.4; } }
+
+.tp-step { text-align: center; }
+.step-target small { display: block; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.7rem; }
+.step-note { display: inline-flex; align-items: center; justify-content: center; min-width: 96px; height: 76px; margin: 6px auto; padding: 0 16px; border-radius: 18px; font-size: 2.4rem; font-weight: 900; }
+.step-note.is-blow { color: #1a1006; background: var(--blow); box-shadow: 0 0 28px rgba(255,173,31,0.45); }
+.step-note.is-draw { color: #04131d; background: var(--draw); box-shadow: 0 0 28px rgba(56,189,248,0.45); }
+.step-note i { font-style: normal; opacity: 0.6; }
+.step-target > div:last-child { color: var(--muted); font-size: 0.92rem; }
+.step-done { font-size: 1.1rem; padding: 10px; }
+.tp-step .row-btns { justify-content: center; }
+.tp-step .btn { min-height: 40px; padding: 0 12px; font-size: 0.88rem; }
+[data-mode='pas'] .tp-ctrls .tp-main, [data-mode='pas'] .tp-ctrls .tp-tempo, [data-mode='pas'] .tp-ctrls .tp-loopbox, [data-mode='pas'] .tp-cursor { display: none !important; }
+
+.tp-chip.target { outline: 3px dashed #fff; outline-offset: 2px; animation: ringpulse 1s ease-in-out infinite; }
+.tp-chip.res-ok::after, .tp-chip.res-ko::after, .tp-chip.res-miss::after, .tp-chip.res-accord::after {
+  position: absolute; top: 2px; right: 3px; font-size: 0.62rem; font-weight: 900; line-height: 1;
+}
+.tp-chip.res-ok { box-shadow: inset 0 -4px 0 var(--ok); }
+.tp-chip.res-ok::after { content: '✓'; color: var(--ok); }
+.tp-chip.res-ko { box-shadow: inset 0 -4px 0 var(--danger); }
+.tp-chip.res-ko::after { content: '✗'; color: var(--danger); }
+.tp-chip.res-miss { box-shadow: inset 0 -4px 0 var(--dim); }
+.tp-chip.res-miss::after { content: '?'; color: var(--dim); }
+.tp-chip.res-accord::after { content: '•'; color: var(--muted); }
+
+.tp-report { padding: 14px; border-radius: 16px; background: linear-gradient(135deg, rgba(224, 169, 74, 0.16), rgba(13, 10, 8, 0.9)); border: 1px solid rgba(224, 169, 74, 0.4); }
+.rep-head { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+.rep-head small { display: block; color: var(--muted); font-size: 0.78rem; }
+.rep-score { font-family: var(--serif); font-size: 2.4rem; font-weight: 700; color: var(--brass2); }
+.tp-report ul { margin: 0 0 10px; padding-left: 1.1em; }
+.tp-report li { margin: 6px 0; font-size: 0.92rem; }
+.tp-mode { flex-wrap: wrap; justify-content: center; }
+.tp-mode button { padding: 8px 10px; font-size: 0.88rem; }
+.badge-mic { color: var(--draw); border-color: rgba(56, 189, 248, 0.35); }
+.calib-state { font-size: 0.9rem; margin: 8px 0; }
+.calib-step { padding: 10px 12px; border-radius: 12px; background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.3); margin: 8px 0; }
