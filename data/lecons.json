@@ -1,0 +1,401 @@
+{
+  "version": 1,
+  "note": "Contenu du parcours débutant. Chaque leçon : verifie (true/false) + sources (URLs). Les tabs d'exercice sont des exercices originaux (pas des mélodies), leur rythme est défini par l'exercice lui-même.",
+  "modules": [
+    {
+      "id": "A",
+      "titre": "Prise en main",
+      "sousTitre": "Rencontre avec ton instrument",
+      "icone": "🎁",
+      "lecons": [
+        {
+          "id": "A1",
+          "titre": "Faire connaissance avec ton harmonica",
+          "duree": "5 min",
+          "objectif": "Savoir dans quel sens tenir l'harmonica, repérer les 10 trous numérotés et comprendre « soufflé / aspiré ».",
+          "explication": [
+            "Ton harmonica est une petite boîte de 10 « chambres ». Dans chaque trou dorment **deux anches** : une qui chante quand tu **souffles**, l'autre quand tu **aspires**. Dix trous × deux sens = vingt notes, sans rien appuyer.",
+            "Tiens-le **numéros vers le haut** : le **trou 1 est à gauche**, c'est le plus grave ; le **trou 10 à droite**, le plus aigu. Pense à un piano : les graves à gauche, les aigus à droite.",
+            "Ton harmonica est « en Do » (la lettre **C** est gravée dessus) : le trou 1 soufflé donne le **Do du milieu du piano**. Les notes soufflées forment un accord de Do, les notes aspirées une autre couleur — tu les entendras dans le schéma.",
+            "Sur une tab, on écrit **4** pour « souffle dans le trou 4 » et **-4** pour « aspire dans le trou 4 ». C'est tout ! Touche les trous du schéma ci-dessous : en haut le soufflé, en bas l'aspiré."
+          ],
+          "exercices": [
+            {
+              "titre": "Écoute les 10 notes soufflées",
+              "consigne": "Écoute d'abord, en suivant des yeux le trou qui s'allume sur le schéma. Repère comme le son monte de gauche à droite.",
+              "tab": "tempo=72 mesure=4/4 feel=straight\n| 1:1 2:1 3:1 4:1 | 5:1 6:1 7:1 8:1 | 9:1 10:1 r:2 |"
+            },
+            {
+              "titre": "Écoute les 10 notes aspirées",
+              "consigne": "Même chose en aspiré (couleur bleue). Remarque : le 2 aspiré et le 3 soufflé donnent la même note (Sol).",
+              "tab": "tempo=72 mesure=4/4 feel=straight\n| -1:1 -2:1 -3:1 -4:1 | -5:1 -6:1 -7:1 -8:1 | -9:1 -10:1 r:2 |"
+            }
+          ],
+          "erreurs": [
+            "Tenir l'harmonica à l'envers (numéros en dessous) : tout est inversé.",
+            "Croire que « aspirer » veut dire aspirer fort : on aspire aussi doucement que l'on souffle."
+          ],
+          "criteres": [
+            "Je sais montrer le trou 1 et le trou 10 sans hésiter.",
+            "Je sais lire « 4 » et « -4 » sur une tab."
+          ],
+          "verifie": true,
+          "sources": [
+            "https://en.wikipedia.org/wiki/Richter-tuned_harmonica",
+            "https://www.learntheharmonica.com/post/harmonica-notes-easy-guide-layout",
+            "https://musescore.com/articles/materials/harmonica/how-to-play-harmonica",
+            "https://www.harmonica.com/how-to-read-harmonica-tabs/"
+          ]
+        },
+        {
+          "id": "A2",
+          "titre": "Tenir l'harmonica",
+          "duree": "5 min",
+          "objectif": "Adopter une tenue détendue qui laisse le son sortir librement.",
+          "explication": [
+            "Forme un **« C » avec la main gauche** : l'harmonica se cale dans le creux entre le pouce (dessous) et l'index (dessus). **Ferme mais sans serrer**, comme on tient un oisillon.",
+            "Les numéros restent **visibles**, et les autres doigts ne bouchent pas les trous ni l'arrière de l'instrument.",
+            "Plus tard, la **main droite viendra en coupe derrière** la gauche pour former une petite caisse de résonance : c'est elle qui fera les « wah-wah ». Pour l'instant, garde-la libre.",
+            "Gaucher ? Au début peu importe la main ; beaucoup de gauchers adoptent tout de même la tenue standard."
+          ],
+          "exercices": [
+            {
+              "titre": "Tenir et souffler tout doux",
+              "consigne": "Pose l'harmonica sur tes lèvres, trous 1 à 4 dans la bouche, et souffle très doucement pendant 4 temps, puis repose-toi 4 temps. Vérifie que tes épaules restent basses.",
+              "tab": "tempo=60 mesure=4/4 feel=straight\n| [1 2 3 4]:4 | r:4 | [1 2 3 4]:4 | r:4 |"
+            }
+          ],
+          "erreurs": [
+            "Serrer l'harmonica à s'en blanchir les doigts : la tension passe dans le souffle.",
+            "Coller la paume contre l'arrière des trous : le son est étouffé."
+          ],
+          "criteres": [
+            "Je tiens l'harmonica 1 minute sans crispation.",
+            "Je vois les numéros pendant que je joue."
+          ],
+          "verifie": true,
+          "sources": [
+            "https://www.harmonica.com/how-to-hold-a-harmonica/",
+            "https://www.learntheharmonica.com/post/how-to-hold-harmonica",
+            "https://www.learntheharmonica.com/post/how-to-hold-a-harmonica-properly"
+          ]
+        },
+        {
+          "id": "A3",
+          "titre": "Hygiène et entretien",
+          "duree": "5 min",
+          "objectif": "Garder ton harmonica juste et propre pendant des années.",
+          "explication": [
+            "Un harmonica, c'est une brosse à dents musicale : ça va dans la bouche, donc **bouche propre avant de jouer**. Rince-toi la bouche (ou brosse-toi les dents) après avoir mangé : les miettes bloquent les anches, et les **boissons sucrées** les font coller.",
+            "**Ne souffle pas fort.** Un souffle forcé donne un son étranglé et fatigue les anches, qui peuvent se désaccorder. La puissance viendra du placement, pas de la force.",
+            "Harmonica froid ? **Réchauffe-le** quelques instants dans tes mains avant de jouer.",
+            "Après avoir joué : **tapote-le trous vers le bas contre ta paume** pour faire sortir l'humidité, laisse-le **sécher à l'air**, puis range-le **dans son étui**.",
+            "**Jamais** dans l'eau, ni au lave-vaisselle : le fabricant le déconseille (risque de dégâts). L'extérieur se nettoie avec un chiffon légèrement humide."
+          ],
+          "exercices": [],
+          "checklist": [
+            "Bouche rincée (pas de sucre, pas de miettes)",
+            "Harmonica à température des mains",
+            "Après la séance : tapoté contre la paume",
+            "Séché à l'air puis rangé dans l'étui"
+          ],
+          "erreurs": [
+            "Jouer juste après un soda ou un bonbon.",
+            "Le passer sous le robinet « pour le nettoyer ».",
+            "Le laisser humide au fond d'une poche."
+          ],
+          "criteres": [
+            "Je connais les 4 gestes du rituel avant/après."
+          ],
+          "verifie": true,
+          "sources": [
+            "https://hohner.de/en/service/harmonica/faqs",
+            "https://www.harmonica.com/maintenance-cleaning/",
+            "https://support.harmonica.com/article/85-how-do-i-prolong-the-life-of-my-harmonica-care-cleaning-of-harmonica-tips"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "titre": "Premières notes",
+      "sousTitre": "Souffle, embouchure, rythme",
+      "icone": "🌬️",
+      "lecons": [
+        {
+          "id": "B1",
+          "titre": "Respirer avec le ventre, jouer doucement",
+          "duree": "5–8 min",
+          "objectif": "Respirer à travers l'harmonica, depuis le ventre, avec un souffle doux et régulier.",
+          "explication": [
+            "Le secret n°1 du bon son : **respirer avec le ventre**, pas avec la poitrine. Allongé sur le dos, une main sur le ventre, une sur la poitrine : seule la main du ventre doit monter et descendre. Les **épaules ne bougent pas**.",
+            "Ton souffle doit être **doux, comme pour faire de la buée sur une vitre**. Les débutants soufflent presque toujours trop fort : le son s'étrangle.",
+            "Gorge et bouche **ouvertes**, comme pour bâiller discrètement : l'air passe librement, on ne « tète » pas une paille.",
+            "Piège classique : **sur-respirer**. Si tu as la tête qui tourne ou trop d'air, ralentis, respire plus petit et alterne bien souffler / aspirer."
+          ],
+          "exercices": [
+            {
+              "titre": "Accords longs : souffle / aspire",
+              "consigne": "Trous 1-2-3 dans la bouche. Souffle 4 temps, aspire 4 temps, tout doux et égal du début à la fin.",
+              "tab": "tempo=60 mesure=4/4 feel=straight\n| [1 2 3]:4 | [-1 -2 -3]:4 | [1 2 3]:4 | [-1 -2 -3]:4 |"
+            },
+            {
+              "titre": "Souffles courts et détendus",
+              "consigne": "2 temps de son, 2 temps de repos. Le ventre travaille, les épaules restent basses.",
+              "tab": "tempo=66 mesure=4/4 feel=straight\n| [1 2 3]:2 r:2 | [-1 -2 -3]:2 r:2 | [1 2 3]:2 r:2 | [-1 -2 -3]:2 r:2 |"
+            }
+          ],
+          "erreurs": [
+            "Gonfler les joues ou lever les épaules.",
+            "Souffler fort pour « avoir du son ».",
+            "Aspirer trop d'air sur les notes aspirées."
+          ],
+          "criteres": [
+            "Le son reste égal pendant 4 temps, sans à-coups.",
+            "Je n'ai pas la tête qui tourne après 2 minutes."
+          ],
+          "verifie": true,
+          "sources": [
+            "https://www.harmonica.com/harmonica-breathing/",
+            "https://www.learntheharmonica.com/post/beginner-harmonica-lesson-1-breathing-tone",
+            "https://www.harmonica.com/your-very-first-harmonica-lesson/",
+            "https://www.learntheharmonica.com/post/how-to-play-harmonica-beginner-tips-techniques"
+          ]
+        },
+        {
+          "id": "B2",
+          "titre": "Une note propre : l'embouchure",
+          "duree": "8–10 min",
+          "objectif": "Jouer UNE seule note claire (trou 4) sans entendre les trous voisins.",
+          "explication": [
+            "Méthode la plus simple pour commencer : les **lèvres en « O »**, comme pour siffler ou dire « ou ». On l'appelle *pucker* (lèvres pincées).",
+            "Test simple : souffle dans le **trou 4**. Si tu entends **plusieurs notes**, ta bouche est trop ouverte : resserre un tout petit peu le « O ».",
+            "Mais ne fais pas une bouche **minuscule et crispée** : tu auras peut-être une note seule, mais un son pauvre. Langue, joues et gorge restent **détendues** : la moindre tension s'entend."
+          ],
+          "exercices": [
+            {
+              "titre": "Trou 4 : souffle / aspire",
+              "consigne": "Une seule note ! 4 temps soufflé, 4 temps aspiré. Si tu entends un accord, resserre les lèvres.",
+              "tab": "tempo=60 mesure=4/4 feel=straight\n| 4:4 | -4:4 | 4:4 | -4:4 |",
+              "micro": true
+            },
+            {
+              "titre": "Notes voisines : 4, 5, 6",
+              "consigne": "Déplace l'harmonica, pas la tête. Chaque note doit être aussi propre que la précédente.",
+              "tab": "tempo=66 mesure=4/4 feel=straight\n| 4:2 -4:2 | 5:2 -5:2 | 6:2 -6:2 | 6:4 |",
+              "micro": true
+            }
+          ],
+          "erreurs": [
+            "Bouche trop ouverte → deux ou trois notes à la fois.",
+            "Lèvres serrées et crispées → note seule mais son pauvre.",
+            "Gorge ou joues tendues → son étranglé."
+          ],
+          "criteres": [
+            "J'obtiens un 4 et un -4 seuls, clairs, 8 fois sur 10.",
+            "Je passe du 4 au 5 sans attraper deux notes."
+          ],
+          "micro": true,
+          "verifie": true,
+          "sources": [
+            "https://www.learntheharmonica.com/post/3-ways-single-notes-beginner-harmonica-lesson",
+            "https://www.learntheharmonica.com/post/beginner-harmonica-lesson-3-clean-single-notes",
+            "https://www.harmonicalessons.com/sinnotes.html"
+          ]
+        },
+        {
+          "id": "B3",
+          "titre": "Parcourir les 10 trous",
+          "duree": "8–10 min",
+          "objectif": "Jouer chaque trou proprement, en soufflant puis en aspirant, de 1 à 10 et retour.",
+          "explication": [
+            "Maintenant que le 4 est propre, on fait le tour du propriétaire. L'harmonica bouge **de gauche à droite comme une machine à écrire**, la tête reste immobile.",
+            "Si un trou sonne mal (surtout les graves en aspiré, ou les tout aigus), **ne force pas** : souffle et aspire plus doucement, gorge ouverte. Forcer étrangle le son.",
+            "Repère sonore : en montant, tu entends des sauts réguliers en soufflé (accord de Do), plus serrés en aspiré."
+          ],
+          "exercices": [
+            {
+              "titre": "Montée et descente soufflées",
+              "consigne": "Une note par temps, la plus propre possible.",
+              "tab": "tempo=60 mesure=4/4 feel=straight\n| 1:1 2:1 3:1 4:1 | 5:1 6:1 7:1 8:1 | 9:1 10:2 9:1 | 8:1 7:1 6:1 5:1 | 4:1 3:1 2:1 1:1 |",
+              "micro": true
+            },
+            {
+              "titre": "Montée et descente aspirées",
+              "consigne": "Aspire doucement, sans tirer : un souffle forcé étrangle le son.",
+              "tab": "tempo=60 mesure=4/4 feel=straight\n| -1:1 -2:1 -3:1 -4:1 | -5:1 -6:1 -7:1 -8:1 | -9:1 -10:2 -9:1 | -8:1 -7:1 -6:1 -5:1 | -4:1 -3:1 -2:1 -1:1 |",
+              "micro": true
+            },
+            {
+              "titre": "Souffle-aspire sur chaque trou",
+              "consigne": "Le mouvement de base de l'harmonica : souffle puis aspire dans le même trou avant de bouger.",
+              "tab": "tempo=72 mesure=4/4 feel=straight\n| 1:1 -1:1 2:1 -2:1 | 3:1 -3:1 4:1 -4:1 | 5:1 -5:1 6:1 -6:1 | 6:4 |",
+              "micro": true
+            }
+          ],
+          "erreurs": [
+            "Tourner la tête au lieu de déplacer l'harmonica.",
+            "Aspirer trop fort (le son s'étrangle).",
+            "Souffler fort sur les aigus."
+          ],
+          "criteres": [
+            "Je monte et descends les 10 trous soufflés avec au moins 8 notes propres.",
+            "Même chose en aspiré."
+          ],
+          "micro": true,
+          "verifie": true,
+          "sources": [
+            "https://www.learntheharmonica.com/post/how-to-play-harmonica-15-steps-beginner",
+            "https://www.learntheharmonica.com/post/beginner-harmonica-lesson-3-clean-single-notes",
+            "https://en.wikipedia.org/wiki/Richter-tuned_harmonica"
+          ]
+        },
+        {
+          "id": "B4",
+          "titre": "Aperçu du « tongue blocking »",
+          "duree": "5–8 min",
+          "objectif": "Découvrir l'autre grande technique de note isolée : bloquer des trous avec la langue.",
+          "explication": [
+            "Deuxième façon d'isoler une note, très utilisée en blues : **les lèvres couvrent environ 4 trous**, et **la langue bouche les trous de gauche**. Seul le trou le plus à droite sonne, par le côté droit de la bouche.",
+            "Pourquoi l'apprendre ? Parce que la langue devient un outil : en la **soulevant** tu fais sonner l'accord, en la **reposant** tu reviens à la note. Ça donne des effets (slaps, « splits », « pulls ») difficiles autrement.",
+            "Les profs ne sont pas d'accord sur l'ordre : certains commencent par la langue, d'autres par les lèvres en « O ». Ici, on garde le « O » comme méthode principale et on découvre la langue en douceur."
+          ],
+          "exercices": [
+            {
+              "titre": "Accord → note avec la langue",
+              "consigne": "Lèvres sur les trous 1 à 4. Souffle l'accord (langue décollée), puis pose la langue sur 1-2-3 : il ne reste que le 4.",
+              "tab": "tempo=60 mesure=4/4 feel=straight\n| [1 2 3 4]:2 4:2 | [1 2 3 4]:2 4:2 | [-1 -2 -3 -4]:2 -4:2 | [-1 -2 -3 -4]:2 -4:2 |"
+            }
+          ],
+          "erreurs": [
+            "Bouche pas assez ouverte : la langue n'a pas la place.",
+            "Langue posée du mauvais côté : c'est le trou de DROITE qui doit sonner."
+          ],
+          "criteres": [
+            "J'entends clairement la différence accord / note seule."
+          ],
+          "verifie": true,
+          "sources": [
+            "https://www.bluesharmonica.com/tongue_blocking_vs_puckering",
+            "https://www.learntheharmonica.com/post/3-ways-single-notes-beginner-harmonica-lesson",
+            "https://www.bluesharmonica.com/new_tongue_blocking"
+          ]
+        },
+        {
+          "id": "B5",
+          "titre": "Premiers accords",
+          "duree": "5–8 min",
+          "objectif": "Jouer des accords (plusieurs trous à la fois) en rythme et entendre les deux couleurs : Do et Sol.",
+          "explication": [
+            "Un accord, c'est plusieurs trous en même temps — la bouche un peu plus ouverte, sans forcer.",
+            "**Soufflé 1-2-3 = accord de Do** (lumineux). **Aspiré 2-3-4 = accord de Sol** (Sol-Si-Ré), la couleur du blues que tu joueras bientôt en 2e position.",
+            "On ne souffle jamais et n'aspire jamais en même temps : chaque accord, c'est une seule respiration."
+          ],
+          "exercices": [
+            {
+              "titre": "Do / Sol",
+              "consigne": "4 temps de Do (soufflé 1-2-3), 4 temps de Sol (aspiré 2-3-4). Déplace légèrement l'harmonica d'un trou.",
+              "tab": "tempo=66 mesure=4/4 feel=straight\n| [1 2 3]:4 | [-2 -3 -4]:4 | [1 2 3]:4 | [-2 -3 -4]:4 |"
+            },
+            {
+              "titre": "Accords en rythme",
+              "consigne": "Un accord par temps, bien détaché (dis « ta » ou « da » dans l'harmonica).",
+              "tab": "tempo=72 mesure=4/4 feel=straight\n| [1 2 3]:1 [1 2 3]:1 [1 2 3]:1 [1 2 3]:1 | [-2 -3 -4]:1 [-2 -3 -4]:1 [-2 -3 -4]:1 [-2 -3 -4]:1 | [1 2 3]:1 [1 2 3]:1 [-2 -3 -4]:1 [-2 -3 -4]:1 | [1 2 3]:4 |"
+            }
+          ],
+          "erreurs": [
+            "Souffler plus fort pour faire sonner plus de trous : ouvre plutôt un peu la bouche.",
+            "Accords « baveux » : détache avec la langue (« ta »)."
+          ],
+          "criteres": [
+            "J'entends la différence entre l'accord de Do et celui de Sol.",
+            "Mes accords tombent pile sur le clic."
+          ],
+          "verifie": true,
+          "sources": [
+            "https://www.harmonica.com/harmonica-chords-and-rhythm/",
+            "https://www.learntheharmonica.com/post/harmonica-chugging-beginner-lesson",
+            "https://en.wikipedia.org/wiki/Richter-tuned_harmonica"
+          ]
+        },
+        {
+          "id": "B6",
+          "titre": "Le « chugging » : la locomotive",
+          "duree": "8–10 min",
+          "objectif": "Tenir un rythme régulier d'accords aspirés/soufflés, d'abord droit puis en shuffle.",
+          "explication": [
+            "Le *chugging*, c'est jouer des accords **en rythme**, comme le « tchou-tchou » d'un train. Trous **1-2-3** : deux aspirés, deux soufflés, en boucle.",
+            "**Inspire et expire autant** : si tu manques d'air ou en as trop, c'est que tu tires trop sur les aspirés. Épaules relâchées, souffle doux.",
+            "Articule chaque accord avec une syllabe chuchotée : « **a-deu** », « **da-di** » ou « **tou** ». C'est la langue qui fait le rythme, pas le souffle.",
+            "Puis le **shuffle** : on allonge la 1re note de chaque paire et on raccourcit la 2e (rapport **2 pour 1**, « longue-brève »). C'est le balancement du blues : « **tchou**-ka **tchou**-ka »."
+          ],
+          "exercices": [
+            {
+              "titre": "Locomotive droite",
+              "consigne": "Croches régulières : 2 aspirés, 2 soufflés. Commence à 70 % de vitesse si besoin.",
+              "tab": "tempo=80 mesure=4/4 feel=straight\n| [-1 -2 -3]:0.5 [-1 -2 -3]:0.5 [1 2 3]:0.5 [1 2 3]:0.5 [-1 -2 -3]:0.5 [-1 -2 -3]:0.5 [1 2 3]:0.5 [1 2 3]:0.5 | [-1 -2 -3]:0.5 [-1 -2 -3]:0.5 [1 2 3]:0.5 [1 2 3]:0.5 [-1 -2 -3]:0.5 [-1 -2 -3]:0.5 [1 2 3]:0.5 [1 2 3]:0.5 |"
+            },
+            {
+              "titre": "Locomotive shuffle",
+              "consigne": "Même motif, mais « longue-brève ». Écoute d'abord, puis joue en mode « À toi » avec le clic.",
+              "tab": "tempo=92 mesure=4/4 feel=shuffle\n| [-1 -2 -3]:0.5 [-1 -2 -3]:0.5 [1 2 3]:0.5 [1 2 3]:0.5 [-1 -2 -3]:0.5 [-1 -2 -3]:0.5 [1 2 3]:0.5 [1 2 3]:0.5 | [-1 -2 -3]:0.5 [-1 -2 -3]:0.5 [1 2 3]:0.5 [1 2 3]:0.5 [-1 -2 -3]:0.5 [-1 -2 -3]:0.5 [1 2 3]:0.5 [1 2 3]:0.5 |"
+            },
+            {
+              "titre": "Locomotive + sifflet",
+              "consigne": "Après la locomotive, un « sifflet » sur les notes aspirées 3 et 4 ensemble, tenues 4 temps.",
+              "tab": "tempo=92 mesure=4/4 feel=shuffle\n| [-1 -2 -3]:0.5 [-1 -2 -3]:0.5 [1 2 3]:0.5 [1 2 3]:0.5 [-1 -2 -3]:0.5 [-1 -2 -3]:0.5 [1 2 3]:0.5 [1 2 3]:0.5 | [-1 -2 -3]:0.5 [-1 -2 -3]:0.5 [1 2 3]:0.5 [1 2 3]:0.5 [-1 -2 -3]:0.5 [-1 -2 -3]:0.5 [1 2 3]:0.5 [1 2 3]:0.5 | [-3 -4]:4 | r:4 |"
+            }
+          ],
+          "erreurs": [
+            "Accélérer sans s'en rendre compte : garde le métronome.",
+            "Faire le rythme avec la poitrine au lieu de la langue : on s'essouffle.",
+            "Shuffle « boiteux » : la 1re note doit durer deux fois la 2e, pas plus."
+          ],
+          "criteres": [
+            "Je tiens 2 tours de locomotive droite sans décaler par rapport au clic.",
+            "Je joue la version shuffle à 100 % de vitesse sans m'essouffler."
+          ],
+          "verifie": true,
+          "sources": [
+            "https://www.learntheharmonica.com/post/harmonica-chugging-beginner-lesson",
+            "https://www.learntheharmonica.com/post/beginner-chugging-blues-harmonica-lesson-free-harp-tabs",
+            "https://www.harmonica.com/harmonica-chords-and-rhythm/",
+            "https://en.wikipedia.org/wiki/Swung_note"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "titre": "Première mélodie (1re position)",
+      "sousTitre": "Gamme de Do et airs du domaine public",
+      "icone": "🎵",
+      "aVenir": "Phase 2",
+      "lecons": []
+    },
+    {
+      "id": "D",
+      "titre": "Le blues en 2e position",
+      "sousTitre": "Cross harp, grille de 12 mesures, shuffle",
+      "icone": "🎸",
+      "aVenir": "Phase 2",
+      "lecons": []
+    },
+    {
+      "id": "E",
+      "titre": "Les bends",
+      "sousTitre": "Faire pleurer l'harmonica",
+      "icone": "🔥",
+      "aVenir": "Phase 2",
+      "lecons": []
+    },
+    {
+      "id": "F",
+      "titre": "Improviser",
+      "sousTitre": "Questions/réponses, riffs, jam",
+      "icone": "🎤",
+      "aVenir": "Phase 2",
+      "lecons": []
+    }
+  ]
+}

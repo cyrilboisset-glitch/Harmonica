@@ -1,0 +1,13 @@
+{
+  "name": "harmonica-blues",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Apprendre l'harmonica blues (diatonique en Do) de A à Z — PWA hors-ligne",
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 8080",
+    "test": "node --test tests/*.test.mjs && node scripts/validate-tabs.mjs",
+    "validate": "node scripts/validate-tabs.mjs",
+    "e2e": "node tests/e2e.mjs"
+  }
+}
